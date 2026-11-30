@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Static G.K Spl-11 (Live+Vod) 모</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6366f1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0a0a10;--surface:#17171f;--surface-soft:#1d1d28;--border:rgba(255,255,255,.1);--text:#fff;--text2:#b4b4c8;--muted:#8b8ba0;--accent:#a855f7}
+body.light{--bg:#f2f6fc;--surface:#ffffff;--surface-soft:#f0f5fe;--border:#e2ecf9;--text:#0b1f3b;--text2:#3e5775;--muted:#7a90ae;--accent:#7c3aed}
+body{font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:28px;line-height:1.4}
+.app-header{position:sticky;top:0;z-index:40;background:linear-gradient(90deg,#6366f1,#a855f7 55%,#ec4899);height:62px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.app-title{color:#fff;font-weight:800;text-transform:uppercase;font-size:clamp(12px,3.6vw,17px);line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.header-action{flex:none;width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.22);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.05rem}
+.container{max-width:760px;margin:0 auto;padding:22px 14px 0}
+.search-wrap{position:relative;margin-bottom:22px}
+.search-wrap i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted)}
+#searchInput{width:100%;padding:15px 16px 15px 46px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface);color:var(--text);font-size:.95rem;font-weight:500;outline:none}
+#searchInput:focus{border-color:var(--accent)}
+.group-head{font-weight:800;font-size:.95rem;color:var(--text2);margin:6px 2px 12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:26px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(3,1fr)}}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;min-height:150px;padding:24px 12px 20px;border-radius:24px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 10px 26px -16px var(--c1);cursor:pointer;color:#fff}
+.tile:active{transform:scale(.97)}
+.tile-icon{width:64px;height:64px;border-radius:20px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:1.9rem}
+.tile-name{font-weight:700;font-size:.98rem;line-height:1.25}
+.tile-badge{position:absolute;top:10px;right:12px;background:#fff;color:#111;font-weight:800;font-size:.72rem;padding:4px 10px;border-radius:99px}
+.empty{text-align:center;padding:50px 20px;color:var(--muted)}
+mark{background:#fce588;color:#111;border-radius:4px;padding:0 2px}
+.sheet{position:fixed;inset:0;z-index:200;background:var(--bg);color:var(--text);display:none;flex-direction:column}
+.sheet.open{display:flex}
+.sheet-top{flex:none;height:62px;display:flex;align-items:center;gap:12px;padding:0 14px;background:linear-gradient(90deg,#6366f1,#a855f7 55%,#ec4899)}
+.sheet-back{border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:14px;background:rgba(255,255,255,.22);color:#fff;font-weight:700;font-size:.8rem;flex:none}
+.sheet-top h2{color:#fff;font-size:clamp(15px,4.2vw,20px);font-weight:800;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet-body{flex:1;overflow-y:auto;max-width:720px;width:100%;margin:0 auto;padding:8px 14px 40px}
+.file-item{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:10px 0;background:var(--surface);border:1px solid var(--border);border-radius:14px}
+.file-name{flex:1;min-width:0;font-weight:600;font-size:.86rem;line-height:1.35;word-break:break-word}
+.btn{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;font-weight:700;font-size:.74rem;text-decoration:none;color:#fff}
+.btn.v{background:linear-gradient(135deg,#ff3d71,#c2185b)}
+.btn.p{background:linear-gradient(135deg,#ff7043,#e64a19)}
+.btn.i{background:linear-gradient(135deg,#26c6da,#0097a7)}
+.btn.o{background:linear-gradient(135deg,#3b82f6,#6d28d9)}
+.player{position:fixed;inset:0;z-index:300;background:#000;color:#fff;display:none;flex-direction:column}
+.player.open{display:flex}
+.player-top{flex:none;height:62px;display:flex;align-items:center;gap:12px;padding:0 14px;background:linear-gradient(90deg,#6366f1,#a855f7 55%,#ec4899)}
+.player-top h3{color:#fff;font-size:.9rem;font-weight:700;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.player-stage{position:relative;width:100%;max-width:900px;margin:0 auto;background:#000}
+.player-stage video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.player-ctrls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;padding:16px 14px}
+.pbtn{border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:11px 16px;border-radius:12px;background:#1d1d28;color:#fff;font-weight:700;font-size:.82rem;text-decoration:none}
+.pbtn:active{transform:scale(.96)}
+.player-stage iframe{display:none;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.player.yt video{display:none}.player.yt iframe{display:block}
+.player.yt #skipBack,.player.yt #speedBtn,.player.yt #skipFwd{display:none}
+.player-err{display:none;margin:0 14px;padding:12px 14px;border-radius:12px;background:#3a1220;color:#ffd5df;font-size:.85rem;text-align:center}
+.player-err a{color:#fff;font-weight:700}
+</style>
+</head>
+<body>
+<header class="app-header">
+  <div class="app-title">Static G.K Spl-11 (Live+Vod) 모</div>
+  <div class="header-action" id="themeToggle" title="Toggle theme"><i class="fas fa-moon"></i></div>
+</header>
+<div class="container">
+  <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="Search classes, notes…" autocomplete="off"></div>
+  <div id="home"></div>
+</div>
+<div class="sheet" id="sheet">
+  <div class="sheet-top">
+    <button class="sheet-back" id="sheetBack" type="button"><i class="fas fa-chevron-left"></i> Back</button>
+    <h2 id="sheetTitle"></h2>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+</div>
+<div class="player" id="player">
+  <div class="player-top">
+    <button class="sheet-back" id="playerBack" type="button"><i class="fas fa-chevron-left"></i> Back</button>
+    <h3 id="playerTitle"></h3>
+  </div>
+  <div class="player-stage"><video id="vid" controls playsinline preload="auto"></video>
+    <iframe id="yt" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
+  <div class="player-err" id="playerErr">Video yahan nahi chal paya. <a id="openLink" href="#" target="_blank" rel="noopener">Naye tab mein kholo</a></div>
+  <div class="player-ctrls">
+    <button class="pbtn" id="skipBack" type="button"><i class="fas fa-rotate-left"></i> 10s</button>
+    <button class="pbtn" id="speedBtn" type="button">1x</button>
+    <button class="pbtn" id="skipFwd" type="button">10s <i class="fas fa-rotate-right"></i></button>
+    <button class="pbtn" id="fsBtn" type="button"><i class="fas fa-expand"></i></button>
+  </div>
+</div>
+<script>
+const TOPICS = [{"g":"t","name":"Batch Thumbnail","items":[["i","Batch Thumbnail","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/batch/6729af90662a0_Abhishek_Sir_New2.png"]]},{"g":"c","name":"Static GK","items":[["v","Class-01 | Dances","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6364844143112/6364844143112.m3u8"],["v","Class-02 | Dances","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6364979142112/6364979142112.m3u8"],["v","Class-03 | Folk Dances of India","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6365448906112/6365448906112.m3u8"],["v","Class-04 | Folk Dance","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6365501172112/6365501172112.m3u8"],["v","Class-05 | Folk Dance","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6365786023112/6365786023112.m3u8"],["v","Class-06 | Musical Instrument & Insrumentalist","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6365829857112/6365829857112.m3u8"],["v","Class-07 | Gharana of Hindustani Music","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6365928252112/6365928252112.m3u8"],["v","Class-08 | Important Central Govt. Schemes","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6366046351112/6366046351112.m3u8"],["v","Class-09 | Famous Festivals & Fairs of India","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6366161545112/6366161545112.m3u8"],["v","Class-10 | Neighbouring Countries of India","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6366209139112/6366209139112.m3u8"],["v","Class-11 | Neighbouring Countries of India","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6366537497112/6366537497112.m3u8"],["v","Class-12 | Neighbouring Countries of India","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6366610043112/6366610043112.m3u8"],["v","Class-13 | Neighbouring Countries of India","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6366637955112/6366637955112.m3u8"],["v","Class-14 | Indian Music","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6367105814112/6367105814112.m3u8"],["v","Class-15 | Music Instrument & Instrumentalist","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6367156930112/6367156930112.m3u8"],["v","Class-16 | Games","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/vod_non_drm_ios/4475696/1751884733_6657575376198314/1751884698853_851616414285801600_video_VOD.m3u8"],["v","Class-17 | Famous International Organisation & their Headquatres","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6367370533112/6367370533112.m3u8"],["v","Class-18 | Famous International Organisation & their Headquatres","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6367421131112/6367421131112.m3u8"],["v","Class-19 | Important days & week","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6367533649112/6367533649112.m3u8"],["v","Class-20 | First in the World/Largest/Smallest in India","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6367601411112/6367601411112.m3u8"],["v","Class-21 | Important Days / Week","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6367861240112/6367861240112.m3u8"],["v","Class-22 | Important Days / Week","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6368413428112/6368413428112.m3u8"],["v","Class-23 | Wildlife conservation","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6368584192112/6368584192112.m3u8"],["v","Class-24 | Indian States","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6368941811112/6368941811112.m3u8"],["v","Class-25 | Important Committees","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6368745410112/6368745410112.m3u8"]]},{"g":"c","name":"Static G.K (VOD)","items":[["v","Class-01 | Introduction","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6337355879112/6337355879112.m3u8"],["v","Class-02 | Indian Music (भारतीय संगीत)","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6337416102112/6337416102112.m3u8"],["v","Class-03 | Indian Music (भारतीय संगीत)","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6337480078112/6337480078112.m3u8"],["v","Class-04 | Indian Music (भारतीय संगीत)","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6337547938112/6337547938112.m3u8"],["v","Class-05 | Classical Dances (शास्त्रीय नृत्य)","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6337789335112/6337789335112.m3u8"],["v","Class-06 | Folk Dances (लोक नृत्य)","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6337854542112/6337854542112.m3u8"],["v","Class-07 | Folk Dances (लोक नृत्य)","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6337983831112/6337983831112.m3u8"],["v","Class-08 | Important Central govt Schemes (केंद्र सरकार की महत्वपूर्ण योजनाएँ)","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6338303363112/6338303363112.m3u8"],["v","Class-09 | Art Personalty (कला से जुड़ें व्यक्तित्व)","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6338366349112/6338366349112.m3u8"],["v","Class-10 | Art Personalty (कला से जुड़ें व्यक्तित्व)","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6338442061112/6338442061112.m3u8"],["v","Class-11 | Art Personalty (कला से जुड़ें व्यक्तित्व)","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6338581940112/6338581940112.m3u8"],["v","Class-12 | Art Personalty (कला से जुड़ें व्यक्तित्व)","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6338718437112/6338718437112.m3u8"],["v","Class-13 | Festivals & Fairs in India","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6338821302112/6338821302112.m3u8"],["v","Class-14 | Festivals & Fairs","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6338881046112/6338881046112.m3u8"],["v","Class-15 | Festivals MCQ","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6338966234112/6338966234112.m3u8"],["v","Class-16 | Census 2011","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6339228489112/6339228489112.m3u8"],["v","Class-17 | Census 2011","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6339311303112/6339311303112.m3u8"],["v","Class-18 | Fairs","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6339372264112/6339372264112.m3u8"],["v","Class-19 | Fairs","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6339823026112/6339823026112.m3u8"],["v","Class-20 | Fairs","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6339889400112/6339889400112.m3u8"],["v","Class-21 | Fairs","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6339956192112/6339956192112.m3u8"],["v","Class-22 | World Organisation","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6340205619112/6340205619112.m3u8"],["v","Class-23 | Wildlife Conservation","https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6340271465112/6340271465112.m3u8"]]},{"g":"n","name":"Class Notes","items":[["p","Static G.K  | 20 Jan | Class PNG","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/678f3696936bc_Static_G.K_20_Jan_Class_PNG_Static_G.K_Spl11_12_Abhishek_Sir_08.00_AMcompressed.pdf"],["p","Class-6 Folk Dances-4","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/66a348322da55_Class%206%20Folk%20Dances%204.pdf"],["p","Class-5 Folk Dances-3","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/66a3481d7607c_Class%205%20Folk%20Dances%203.pdf"],["p","Class-4 Folk Dances-2","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/66a3480e26d88_Class%204%20Folk%20Dances%202.pdf"],["p","Class-3 Folk Dances-1","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/66a347ff93faa_Class%203%20Folk%20Dances.pdf"],["p","Class-2 Classical Dance-2","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/66a347e22e344_Class%202%20Classical%20Dance%20II.pdf"],["p","Class-1 Classical Dance-1","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/66a347cf64c2d_Class%201%20Classical%20Dance.pdf"]]},{"g":"n","name":"PDF Notes","items":[["p","Indian Dresses","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/67a99e9bdf26b_Indian_DressesSTUDENT07.08.23.pdf"],["p","Painting, Dress, Tribes","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/67a9952f91644_649bded4e18d2Painting_Dress_Tribes_Student_Copy.pdf"],["p","Famous Ports/Waterways/Airports and Airlines/Railway Station/Zone/Tunnel/National Highway of India","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65e12ad0e700b_FAMOUS%20PORTS,%20WATERWAYS,%20AIRPORTS%20AND%20AIRLINES-RAILWAY%20STATIO.pdf"],["p","Important Mountain Range-passes lakes waterfalls/Plateau/Canal/Trench/volcano/Glacier","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65e12a1a96ea4_Important%20Moutnain%20Range-Passes,%20Lakes,%20Waterfalls-Plateau-Canal-Trench-Gl.pdf"],["p","First in the world largest/Smallest in India","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65e1294e2640f_FIRST%20IN%20THE%20WORLD,%20LARGEST-SMALLEST%20IN%20INDIA_STUDENT_15.09.pdf"],["p","National park,Bird Sanc-Tiger Res.- Ramasar Sites Biosphere Reserve of India","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65e128fe5253e_National%20park,%20Bird%20Sanc-Tiger%20Res.-Ramasar%20Sites_Bioshpere%20Reserve-STUDENT.pdf"],["p","Famous International Organisation","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65e1281da7d44_FAMOUS%20INTERNATIONAL%20ORGANISATION%20AND%20THEIR%20HEADQUARTERS_STUDENT_18.09.23.pdf"],["p","The Prime Minister, President of India","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65e127ead59cf_THE%20PRIME%20MINISTER%20%20PRESIDENT%20OF%20INDIA_STUDENT_14.09.23.pdf"],["p","Indian State","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65e127a8a20c6_INDIAN%20STATES_(STUDENT)_19.09.23.pdf"],["p","Instrument and Instrumentalist","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65e12786c7139_Instrument%20and%20Instrumentalist)_Student_11.08.23.pdf"],["p","Gharana of hindustani Music","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65e127665d50d_Gharana%20of%20Hindustani%20Music_STUDENT_18.08.23.pdf"],["p","Important Invention and their Invantors","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65e126fa28e0b_IMPORTANT%20INVENTIONS%20AND%20THEIR%20INVANTORS_STUDENT_22.09.23.pdf"],["p","Intelligence/News Agencies of India","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65e1267336e32_INTELLIGENCE-NEWS%20AGENCIES%20OF%20INDIA_STUDENT_22.09.23.pdf"],["p","India-World Tourish Place","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65e1260ee3eda_INDIA-WORLD%20TOURISH%20PLACE_STUDENT_21.09.23.pdf"],["p","Changed Name","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65e125babd3a6_CHANGED%20NAME_(STUDENT)_21.09.23.pdf"],["p","Important Committees","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65e1258add327_IMPORTANT%20COMMITTEES_(STUDENT)_%2020.09.23.pdf"],["p","Important International Award","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65e1253b6c1fd_IMPORTANT%20INTERNATIONAL%20AWARD_STUDENT_27.09.23.pdf"],["p","Important Power Plant- Dam","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65e1248d72fe9_IMPORTANT%20POWER%20PLANT-DAM_STUDENT_13.09.23.pdf"],["p","CENCUS","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65df7889af105_CENCUS_STUDENT_16.09.23.pdf"],["p","Important Research Institutes in India","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65df787088a95_IMPORTANT%20RESEARCH%20INSTITUTE%20OF%20INDIA_STUDENT_12.09.23.pdf"],["p","Famous Books and Authors","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65df784b6832a_Famous%20Books%20and%20Authors_STUDENT_28.08.23.pdf"],["p","Important temples of India","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65def29113166_Important%20Temples%20of%20India_STUDENT_16.08.23_%20fnl.pdf"],["p","Important folk art of India","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65def275b2ed1_Important%20folk%20Art%20of%20India_STUDENT_19.08.23.pdf"],["p","Famous Cities and Nick Name","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65def259c7f55_FAMOUS%20CITIES%20AND%20THEIR%20NICK%20NAME_STUDENT_12.09.23.pdf"],["p","Important Days and Weeks","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65dd6df43cd04_Important%20Days-Weeks_STUDENT_25.08.23.pdf"],["p","Neighbouring Countries of India","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65dd6dbb4fa6c_Neighbouring%20Countries%20of%20India_STUDENT_29.08.23.pdf"],["p","UNESCO Heritage Sites","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65dd6d7a1e956_UNESCO%20HERITAGE%20SITES_(Student)_11.09.23.pdf"],["p","Indian Cities Situated on the bank of Rivers","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65dd6d3a72eae_INDIAN%20CITIES%20SITUATED%20ON%20THE%20BANK%20OF%20RIVERS_STUDENT_11.09.23.pdf"],["p","Important Central , Govt Schemes","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65dd6ce2d4c03_Imp.%20Central%20Govt.%20Schemes_STUDENT_21.08.23.pdf"],["p","Famous ports and waterways","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6583d0dc852b0_FAMOUS%20PORTS,%20WATERWAYS,%20AIRPORTS%20AND%20AIRLINES-RAILWAY%20STATIO.pdf"],["p","Important Mountain Range- passes , lakes waterfalls","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6583d09d67d48_Important%20Moutnain%20Range-Passes,%20Lakes,%20Waterfalls-Plateau-Canal-Trench-Gl.pdf"],["p","Important Research Institute of India","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6583d03cc4a89_IMPORTANT%20RESEARCH%20INSTITUTE%20OF%20INDIA_STUDENT_12.09.23.pdf"],["p","Famous books and authors","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6583d015c6e08_Famous%20Books%20and%20Authors_STUDENT_28.08.23.pdf"],["p","First in the world, largest - smallest in india","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6583cff43848b_FIRST%20IN%20THE%20WORLD,%20LARGEST-SMALLEST%20IN%20INDIA_STUDENT_15.09.pdf"],["p","National Park Bird Scnc Tiger Res. Ramsar Sites","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/658125b20a519_National%20park,%20Bird%20Sanc-Tiger%20Res.-Ramasar%20Sites_Bioshpere%20Reserve-STUDENT.pdf"],["p","Famous International Organisation and their Headquarters","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6581253be0096_FAMOUS%20INTERNATIONAL%20ORGANISATION%20AND%20THEIR%20HEADQUARTERS_STUDENT_18.09.23.pdf"],["p","The Prime Minister President of India","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/658124e957a01_THE%20PRIME%20MINISTER%20%20PRESIDENT%20OF%20INDIA_STUDENT_14.09.23.pdf"],["p","Important Research Institute of India","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/658124a80d5f5_IMPORTANT%20RESEARCH%20INSTITUTE%20OF%20INDIA_STUDENT_12.09.23.pdf"],["p","Famous Cities and there nick names","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/657be44b28e4c_FAMOUS%20CITIES%20AND%20THEIR%20NICK%20NAME_STUDENT_12.09.23.pdf"],["p","Unesco Heritage Sites","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/657be418a8aaf_UNESCO%20HERITAGE%20SITES_(Student)_11.09.23.pdf"],["p","Indian Cities situated on the bank of rivers","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/657be3dce1d72_INDIAN%20CITIES%20SITUATED%20ON%20THE%20BANK%20OF%20RIVERS_STUDENT_11.09.23.pdf"],["p","Indian States","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/657941fad92ab_INDIAN%20STATES_(STUDENT)_19.09.23.pdf"],["p","Important Days Weeks","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/657744a18ba09_Important%20Days-Weeks_STUDENT_25.08.23.pdf"],["p","Imp. Central Govt Schemes","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6577447a78bb9_Imp.%20Central%20Govt.%20Schemes_STUDENT_21.08.23.pdf"],["p","Neighbouring Countries of India","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/657165b931a72_Neighbouring%20Countries%20of%20India_STUDENT_29.08.23.pdf"],["p","Important Folks Art of India","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6571658633353_Important%20folk%20Art%20of%20India_STUDENT_19.08.23.pdf"],["p","Important Temples of India","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/657165469d1d3_Important%20Temples%20of%20India_STUDENT_16.08.23_%20fnl.pdf"],["p","Census","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/656e08d09cf4c_CENCUS_STUDENT_16.09.23.pdf"],["p","Important Moutnain Range-Passes, Lakes, Waterfalls-Plateau-Canal-Trench-Gl","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6541f25b81bb1_Important%20Moutnain%20Range-Passes,%20Lakes,%20Waterfalls-Plateau-Canal-Trench-Gl.pdf"],["p","IMPORTANT INTERNATIONAL AWARD","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6541f247c09e0_IMPORTANT%20INTERNATIONAL%20AWARD_STUDENT_27.09.23.pdf"],["p","IMPORTANT COMMITTEES","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6541f23940272_IMPORTANT%20COMMITTEES_(STUDENT)_%2020.09.23.pdf"],["p","CHANGED NAME","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6541f22debf58_CHANGED%20NAME_(STUDENT)_21.09.23.pdf"],["p","INDIA-WORLD TOURISH PLACE","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6541f222518c7_INDIA-WORLD%20TOURISH%20PLACE_STUDENT_21.09.23.pdf"],["p","INTELLIGENCE-NEWS AGENCIES OF INDIA","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6541f21532067_INTELLIGENCE-NEWS%20AGENCIES%20OF%20INDIA_STUDENT_22.09.23.pdf"],["p","IMPORTANT INVENTIONS AND THEIR INVANTORS","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6541f20a1264b_IMPORTANT%20INVENTIONS%20AND%20THEIR%20INVANTORS_STUDENT_22.09.23.pdf"],["p","National park, Bird Sanc-Tiger Res.- Ramasar Sites Bioshpere Reserve","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6541f1266eb4d_National%20park,%20Bird%20Sanc-Tiger%20Res.-Ramasar%20Sites_Bioshpere%20Reserve-STUDENT.pdf"],["p","Famous Ports, Waterways, Airports And Airlines - Railways","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6541f0f1797fe_FAMOUS%20PORTS,%20WATERWAYS,%20AIRPORTS%20AND%20AIRLINES-RAILWAY%20STATIO.pdf"],["p","Important Power Plant- Dam","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6541f04ee4a0e_IMPORTANT%20POWER%20PLANT-DAM_STUDENT_13.09.23.pdf"],["p","Famous International Organization And Their Headquaters","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6540a16522b9a_FAMOUS%20INTERNATIONAL%20ORGANISATION%20AND%20THEIR%20HEADQUARTERS_STUDENT_18.09.23.pdf"],["p","The Prime Minister And President Of India","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65409e837539a_THE%20PRIME%20MINISTER%20%20PRESIDENT%20OF%20INDIA_STUDENT_14.09.23.pdf"],["p","Important Days-Weeks","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/653b597aba13c_Important%20Days-Weeks_STUDENT_25.08.23.pdf"],["p","Famous Cities and Their Nicknames","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/653a09c113253_FAMOUS%20CITIES%20AND%20THEIR%20NICK%20NAME_STUDENT_12.09.23.pdf"],["p","Important Research Institute of India","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/653a09c0ed37b_IMPORTANT%20RESEARCH%20INSTITUTE%20OF%20INDIA_STUDENT_12.09.23.pdf"],["p","Important Moutnain Range-Passes, Lakes, Waterfalls-Plateau-Canal-Trench","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/653a09c0d60d9_Important%20Moutnain%20Range-Passes,%20Lakes,%20Waterfalls-Plateau-Canal-Trench-Gl.pdf"],["p","Unesco Heritage Sites","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/653a09c0be682_UNESCO%20HERITAGE%20SITES_(Student)_11.09.23.pdf"],["p","Indian Cities Situated on The Banks of River","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/653a09c096f62_INDIAN%20CITIES%20SITUATED%20ON%20THE%20BANK%20OF%20RIVERS_STUDENT_11.09.23.pdf"],["p","Famous Books and Authors","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6538b6cedac4a_Famous%20Books%20and%20Authors_STUDENT_28.08.23.pdf"],["p","First in The World, Largest-Smallest in India","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6538b6ceadefe_FIRST%20IN%20THE%20WORLD,%20LARGEST-SMALLEST%20IN%20INDIA_STUDENT_15.09.pdf"],["p","Important Temples of India","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/652e292ddbf53_Important%20Temples%20of%20India_STUDENT_16.08.23_%20fnl.pdf"],["p","Cencus","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/652ce3a71b4d8_CENCUS_STUDENT_16.09.23.pdf"],["p","Important Currencies and Capital of Countries","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65235064aed7b_IMPORTANT%20CURRENCIES%20AND%20CAPITAL%20OF%20COUNTRIES_DIGITAL_20.09.23.pdf"],["p","Art Personality","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65235061c1ebe_648ff994a0916_Art%20Personality%20student%20copy.pdf"],["p","Dance","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/651bffe32c56e_STATIC%20GK%20(DANCE).pdf"],["p","Imp. Central Govt. Schemes","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/651bffe302028_Imp.%20Central%20Govt.%20Schemes_STUDENT_21.08.23.pdf"],["p","Indian folk Dances","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/651548ff60bee_INDIAN%20FOLK%20DANCES%20-%20(STUDENT)_10.08.23.pdf"],["p","Instrument and Instrumentalist","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/650c22d7b99b8_Instrument%20and%20Instrumentalist)_Student_11.08.23.pdf"],["p","Gharana of Hindustani Music","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/650c22d740219_Gharana%20of%20Hindustani%20Music_STUDENT_18.08.23.pdf"]]},{"g":"n","name":"MCQ Practice","items":[["p","Fair","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/652f766bdfea9_649921947c943_Fair%20Student%20Copy.pdf"],["p","Song","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/652f766b81bee_64992194c232b_Song%20Student%20copy.pdf"],["p","Festival","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6528a783a7136_292412Festival%20_crwill.pdf"]]},{"g":"n","name":"Question Notes","items":[["p","Games","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/651151732da3b_Games%20_%20student%20_%2006.09.23.pdf"],["p","Neighbouring Countries of India","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65115040b6e0d_Neighbouring%20Countries%20of%20India_STUDENT_29.08.23.pdf"],["p","Famous Books and Authors","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/64f567091f61c_Famous%20Books%20and%20Authors_STUDENT_28.08.23.pdf"],["p","Important Days-Weeks","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/64f56708df0e3_Important%20Days-Weeks_STUDENT_25.08.23.pdf"],["p","National park, Bird Sanc-Tiger Res.-Ramasar Sites_Bioshpere Reserve","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/64f56708bd99b_National%20park,%20Bird%20Sanc-Tiger%20Res.-Ramasar%20Sites_Bioshpere%20Reserve-STUDENT.pdf"],["p","Imp. Central Govt. Schemes","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/64f567087b7ab_Imp.%20Central%20Govt.%20Schemes_STUDENT_21.08.23.pdf"],["p","Important folk Art of India","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/64f56707c8ba1_Important%20folk%20Art%20of%20India_STUDENT_19.08.23%20(1).pdf"],["p","Gharana of Hindustani Music","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/64f56707a1e84_Gharana%20of%20Hindustani%20Music_STUDENT_18.08.23%20(1).pdf"],["p","Entertainment","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/64ab918d0af2e_Entertainment%20STUDENT%20COPY.pdf"],["p","Important Events","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/64ab918c324d4_IMPORTANT%20EVENTS%20STUDENT%20COPY.pdf"],["p","Miscelleneous","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/64ab82ca253fb_Miscelleneous%20STUDENT%20COPY.pdf"],["p","Founder","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/64ab82c93ea75_Founder%20STUDENT%20COPY.pdf"],["p","Schemes","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/64ab82c798933_Schemes%20STUDENT%20COPY.pdf"],["p","Awards","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/64ab82c6a8b6a_AWARD%20STUDENT%20COPY.pdf"],["p","Religious Places in India","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/64ab82c5be005_RELIGIOUS%20PLACES%20STUDENT%20COPY.pdf"],["p","Full Form","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/64ab823fab0be_Full%20Form%20STUDENT%20COPY.pdf"],["p","World G.K.","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/64ab823ec8ff0_World%20G.K.%20Student%20Copy.pdf"],["p","Organization","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/64ab823e39965_Organization%20Student%20copy.pdf"],["p","States GK","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/64ab823d6ffa8_STATES%20GK%20STUDENT%20COPY.pdf"],["p","Important Days","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/64ab823d0c166_IMPORTAND%20DAY%20STUDENT%20COPY.pdf"],["p","famous personality of india","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/64ab823c4c2cc_FAMOUS%20PERSONALITY%20STUDENT%20COPY.pdf"],["p","Authors and Book","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/64a6b35264066_BOOK%20&%20AUTHOR%20STUDENT%20COPY.pdf"],["p","Sports","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/64a3afd96fa1f_Sports_Student_%201-359_with%20Ans.key_29.06.23.pdf"],["p","First in India-World","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/649bfea5bf749_First%20in%20India-World_(STUDENT)_Ans.key_17.06.23.pdf"],["p","Painting, Dress, Tribes","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/649bded4e18d2_Painting,%20Dress,%20Tribes%20Student%20Copy.pdf"],["p","Song","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/64992194c232b_Song%20Student%20copy.pdf"],["p","Fair","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/649921947c943_Fair%20Student%20Copy.pdf"],["p","Festival","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/649921774aabf_Festival%20%20Student%20Copy.pdf"],["p","Art Awards & Musical Instrument","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/649283511e5b1_ART%20AWARDS%20&%20MUSICAL%20INSTRUMENT%20STUDENT%20COPY.pdf"],["p","Art Personality","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/648ff994a0916_Art%20Personality%20student%20copy.pdf"],["p","Static GK Dance","https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/64899d5f97f69_STATIC%20GK%20(DANCE).pdf"]]}];
+const PALETTE = [["#f59e0b","#ef4444"],["#22c55e","#0ea5e9"],["#3b82f6","#6d28d9"],["#d946ef","#ec4899"],["#14b8a6","#2563eb"],["#eab308","#84cc16"],["#f97316","#db2777"],["#06b6d4","#4f46e5"]];
+const GROUPS = {"c":["🎥 Classes","🎥","Classes"],"n":["📄 Notes","📄","Notes"],"t":["🖼️ Thumbnails","🖼️","Thumbnails"]};
+const GROUP_ORDER = ["c","n","t"];
+const ICONS = { v: 'fa-play', p: 'fa-file-pdf', i: 'fa-image', o: 'fa-link' };
+const LABELS = { v: 'Play', p: 'PDF', i: 'Image', o: 'Open' };
+const home = document.getElementById('home');
+const searchInput = document.getElementById('searchInput');
+const sheetEl = document.getElementById('sheet');
+const sheetBody = document.getElementById('sheetBody');
+const sheetTitle = document.getElementById('sheetTitle');
+let sheetPushed = false;
+
+function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function hl(text,q){
+  if(!q) return esc(text);
+  const i = text.toLowerCase().indexOf(q);
+  if(i === -1) return esc(text);
+  return esc(text.slice(0,i)) + '<mark>' + esc(text.slice(i,i+q.length)) + '</mark>' + esc(text.slice(i+q.length));
+}
+function matchItems(t,q){
+  if(!q || t.name.toLowerCase().includes(q)) return t.items;
+  return t.items.filter(it => it[1].toLowerCase().includes(q));
+}
+function renderHome(){
+  const q = searchInput.value.trim().toLowerCase();
+  let html = '', shown = 0;
+  GROUP_ORDER.forEach(g => {
+    let tiles = '';
+    TOPICS.forEach((t,idx) => {
+      if(t.g !== g) return;
+      const items = matchItems(t,q);
+      if(!items.length) return;
+      shown++;
+      const pal = PALETTE[idx % PALETTE.length];
+      tiles += '<div class="tile" data-idx="'+idx+'" style="--c1:'+pal[0]+';--c2:'+pal[1]+'">'
+        + '<span class="tile-badge">'+items.length+'</span>'
+        + '<div class="tile-icon">'+GROUPS[g][1]+'</div>'
+        + '<div class="tile-name">'+hl(t.name,q)+'</div></div>';
+    });
+    if(tiles) html += '<div class="group-head">'+GROUPS[g][0]+'</div><div class="grid">'+tiles+'</div>';
+  });
+  home.innerHTML = shown ? html : '<div class="empty"><i class="fas fa-box-open" style="font-size:2.6rem;margin-bottom:12px"></i><h3>No results found</h3><p>Try a different search.</p></div>';
+}
+function openSheet(idx){
+  const t = TOPICS[idx];
+  const q = searchInput.value.trim().toLowerCase();
+  const items = matchItems(t,q);
+  sheetTitle.textContent = GROUPS[t.g][2] + ' · ' + t.name;
+  sheetBody.innerHTML = items.map(it =>
+    '<div class="file-item"><div class="file-name">'+hl(it[1],q)+'</div>'
+    + '<a class="btn '+it[0]+'" href="'+esc(it[2])+'" target="_blank" rel="noopener"'+(it[0]==='v'?' data-play="1" data-title="'+esc(it[1])+'"':'')+'><i class="fas '+ICONS[it[0]]+'"></i> '+LABELS[it[0]]+'</a></div>'
+  ).join('');
+  sheetEl.classList.add('open');
+  sheetBody.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  try { history.pushState({sheet:1},''); sheetPushed = true; } catch(e){ sheetPushed = false; }
+}
+function closeSheet(){ sheetEl.classList.remove('open'); document.body.style.overflow = ''; }
+function backFromSheet(){ if(sheetPushed){ history.back(); } else { closeSheet(); } }
+
+home.addEventListener('click', e => {
+  const tile = e.target.closest('.tile');
+  if(tile) openSheet(+tile.dataset.idx);
+});
+document.getElementById('sheetBack').addEventListener('click', backFromSheet);
+window.addEventListener('popstate', () => {
+  if(playerEl.classList.contains('open')){ closePlayer(); playerPushed = false; }
+  else if(sheetEl.classList.contains('open')){ closeSheet(); sheetPushed = false; }
+});
+document.addEventListener('keydown', e => {
+  if(e.key !== 'Escape') return;
+  if(playerEl.classList.contains('open')) backFromPlayer();
+  else if(sheetEl.classList.contains('open')) backFromSheet();
+});
+searchInput.addEventListener('input', renderHome);
+document.getElementById('themeToggle').addEventListener('click', () => {
+  document.body.classList.toggle('light');
+  const icon = document.querySelector('#themeToggle i');
+  icon.classList.toggle('fa-moon'); icon.classList.toggle('fa-sun');
+});
+
+/* ===== in-page video player (original HLS link) ===== */
+const playerEl = document.getElementById('player');
+const vid = document.getElementById('vid');
+const ytFrame = document.getElementById('yt');
+const playerTitle = document.getElementById('playerTitle');
+const playerErr = document.getElementById('playerErr');
+const openLink = document.getElementById('openLink');
+const speedBtn = document.getElementById('speedBtn');
+const SPEEDS = [1, 1.25, 1.5, 1.75, 2, 0.75];
+let speedIdx = 0, hls = null, playerPushed = false;
+
+function showErr(){ playerErr.style.display = 'block'; }
+function resetVideo(){
+  try { vid.pause(); } catch(e){}
+  if(hls){ hls.destroy(); hls = null; }
+  vid.removeAttribute('src');
+  try { vid.load(); } catch(e){}
+}
+function openPlayer(url, title){
+  resetVideo();
+  playerErr.style.display = 'none';
+  openLink.href = url;
+  playerTitle.textContent = title || 'Video';
+  playerEl.classList.add('open');
+  const ytm = url.match(/^https?:\/\/(?:www\.)?youtube\.com\/embed\/([\w-]+)/);
+  if(ytm){
+    playerEl.classList.add('yt');
+    ytFrame.src = 'https://www.youtube.com/embed/' + ytm[1] + '?autoplay=1&rel=0&playsinline=1';
+    try { history.pushState({player:1}, ''); playerPushed = true; } catch(e){ playerPushed = false; }
+    return;
+  }
+  playerEl.classList.remove('yt');
+  if(vid.canPlayType('application/vnd.apple.mpegurl')){
+    vid.src = url;
+  } else if(window.Hls && Hls.isSupported() && /\.m3u8/i.test(url)){
+    hls = new Hls();
+    hls.on(Hls.Events.ERROR, (ev, d) => { if(d && d.fatal) showErr(); });
+    hls.loadSource(url);
+    hls.attachMedia(vid);
+  } else {
+    vid.src = url;
+  }
+  vid.playbackRate = SPEEDS[speedIdx];
+  const pr = vid.play();
+  if(pr && pr.catch) pr.catch(() => {});
+  try { history.pushState({player:1}, ''); playerPushed = true; } catch(e){ playerPushed = false; }
+}
+function closePlayer(){
+  resetVideo();
+  ytFrame.src = '';
+  playerEl.classList.remove('yt');
+  playerEl.classList.remove('open');
+  if(document.fullscreenElement && document.exitFullscreen){ document.exitFullscreen(); }
+}
+function backFromPlayer(){ if(playerPushed){ history.back(); } else { closePlayer(); } }
+
+sheetBody.addEventListener('click', e => {
+  const a = e.target.closest('a[data-play]');
+  if(!a) return;
+  e.preventDefault();
+  openPlayer(a.getAttribute('href'), a.dataset.title);
+});
+document.getElementById('playerBack').addEventListener('click', backFromPlayer);
+vid.addEventListener('error', showErr);
+vid.addEventListener('playing', () => { playerErr.style.display = 'none'; vid.playbackRate = SPEEDS[speedIdx]; });
+document.getElementById('skipBack').addEventListener('click', () => { vid.currentTime = Math.max(0, vid.currentTime - 10); });
+document.getElementById('skipFwd').addEventListener('click', () => { vid.currentTime = vid.currentTime + 10; });
+speedBtn.addEventListener('click', () => {
+  speedIdx = (speedIdx + 1) % SPEEDS.length;
+  vid.playbackRate = SPEEDS[speedIdx];
+  speedBtn.textContent = SPEEDS[speedIdx] + 'x';
+});
+document.getElementById('fsBtn').addEventListener('click', () => {
+  const stage = vid.parentElement;
+  if(document.fullscreenElement){ document.exitFullscreen(); }
+  else if(stage.requestFullscreen){ stage.requestFullscreen(); }
+  else if(vid.webkitEnterFullscreen){ vid.webkitEnterFullscreen(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

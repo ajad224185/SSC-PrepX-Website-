@@ -1,0 +1,3881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>English Special VOD 6.0 — by Aman Sir</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    :root {
+      --bg: #f2f6fc; --surface: #ffffff; --surface-soft: #f0f5fe;
+      --border: #e2ecf9; --text-primary: #0b1f3b; --text-secondary: #3e5775;
+      --text-muted: #7a90ae; --accent: #1d6cf0; --accent-soft: #d6e6ff;
+      --accent-glow: rgba(29, 108, 240, 0.15);
+      --radius-card: 20px; --radius-sm: 12px; --radius-xs: 8px;
+      --shadow-card: 0 8px 24px rgba(13, 48, 106, 0.06), 0 2px 6px rgba(13, 48, 106, 0.03);
+      --shadow-hover: 0 16px 40px rgba(13, 48, 106, 0.10), 0 4px 12px rgba(13, 48, 106, 0.04);
+      --transition: 0.25s cubic-bezier(.22, .61, .36, 1);
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg); color: var(--text-primary);
+      min-height: 100vh; padding-bottom: 80px; -webkit-font-smoothing: antialiased;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--accent-soft); border-radius: 20px; }
+
+    .app-header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border-bottom: 1px solid rgba(226, 236, 249, 0.6);
+      padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 44px; height: 44px;
+      background: linear-gradient(145deg, #1d6cf0, #1a4fbf);
+      border-radius: 14px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; color: #fff;
+      box-shadow: 0 6px 14px rgba(29, 108, 240, 0.28);
+    }
+    .brand-text { font-weight: 700; font-size: 1.1rem; letter-spacing: -0.3px; color: var(--text-primary); }
+    .brand-text small { display: block; font-weight: 500; font-size: 0.7rem; color: var(--text-secondary); margin-top: 2px; letter-spacing: 0.2px; }
+    .header-action {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+      color: var(--text-secondary); font-size: 1.1rem; cursor: pointer; transition: var(--transition);
+    }
+    .header-action:active { transform: scale(0.94); }
+
+    .container { max-width: 720px; margin: 0 auto; padding: 20px 16px; }
+    .alien-clock {
+      font-family: 'Inter', monospace; font-weight: 700; font-size: 2rem;
+      letter-spacing: 1px; color: var(--text-primary); text-align: center;
+      padding: 12px 0 6px;
+      background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .search-wrap { position: relative; margin: 16px 0 20px; }
+    .search-wrap i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 1rem; }
+    #searchInput {
+      width: 100%; padding: 16px 16px 16px 48px; border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border); background: var(--surface);
+      font-size: 0.95rem; font-weight: 500; color: var(--text-primary);
+      outline: none; transition: var(--transition); box-shadow: var(--shadow-card);
+    }
+    #searchInput:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-glow), var(--shadow-card); }
+
+    .filter-strip { display: flex; gap: 10px; overflow-x: auto; padding: 4px 0 18px; scrollbar-width: none; }
+    .filter-strip::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto; padding: 10px 22px; border-radius: 100px;
+      background: var(--surface); border: 1.5px solid var(--border);
+      font-weight: 600; font-size: 0.82rem; color: var(--text-secondary);
+      cursor: pointer; transition: var(--transition); white-space: nowrap;
+      box-shadow: var(--shadow-card);
+    }
+    .chip:active { transform: scale(0.95); }
+    .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 6px 16px var(--accent-glow); }
+
+    .creator-credit {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      background: var(--surface); padding: 12px 18px; border-radius: 100px;
+      margin: 0 0 24px; border: 1px solid var(--border); box-shadow: var(--shadow-card);
+      font-weight: 600; color: var(--text-secondary); font-size: 0.85rem;
+    }
+    .creator-credit img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: #f0f5fe; padding: 4px; }
+    .creator-credit span { color: var(--accent); }
+
+    .folder-grid { display: flex; flex-direction: column; gap: 14px; }
+    .folder-card {
+      background: var(--surface); border-radius: var(--radius-card);
+      border: 1px solid var(--border); box-shadow: var(--shadow-card);
+      overflow: hidden; transition: var(--transition);
+    }
+    .folder-card:hover { box-shadow: var(--shadow-hover); }
+    .folder-header {
+      display: flex; align-items: center; gap: 14px; padding: 16px 18px;
+      cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background 0.15s;
+    }
+    .folder-header:active { background: var(--surface-soft); }
+    .folder-icon {
+      flex: none; width: 44px; height: 44px; border-radius: 14px;
+      background: var(--accent-soft); display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; color: var(--accent); transition: var(--transition);
+    }
+    .folder-card.open .folder-icon { background: var(--accent); color: #fff; }
+    .folder-title { flex: 1; font-weight: 700; font-size: 0.98rem; letter-spacing: -0.2px; }
+    .folder-title mark { background: #fce588; border-radius: 4px; padding: 0 2px; }
+    .folder-meta { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); background: var(--surface-soft); padding: 4px 12px; border-radius: 100px; white-space: nowrap; }
+    .folder-chevron { color: var(--text-muted); transition: transform 0.3s var(--transition); }
+    .folder-card.open .folder-chevron { transform: rotate(180deg); }
+    .folder-body { max-height: 0; overflow: hidden; transition: max-height 0.35s var(--transition); }
+    .folder-body-inner { padding: 0 18px 18px; border-top: 1px solid var(--border); }
+
+    .group-label {
+      font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+      color: var(--accent); background: var(--accent-soft);
+      display: inline-block; padding: 6px 16px; border-radius: 100px;
+      margin: 16px 0 10px;
+    }
+    .group-label mark { background: #fce588; border-radius: 4px; padding: 0 2px; }
+    .file-list { display: flex; flex-direction: column; gap: 8px; }
+    .file-item {
+      display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+      background: var(--surface-soft); border-radius: var(--radius-sm);
+      border: 1px solid transparent; transition: var(--transition); flex-wrap: wrap;
+    }
+    .file-item:hover { background: var(--surface); border-color: var(--border); box-shadow: var(--shadow-card); }
+    .file-name { flex: 1 1 160px; font-weight: 600; font-size: 0.85rem; color: var(--text-primary); line-height: 1.3; word-break: break-word; }
+    .file-name mark { background: #fce588; border-radius: 4px; padding: 0 2px; }
+    .file-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn-icon {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+      border-radius: var(--radius-xs); font-weight: 700; font-size: 0.72rem;
+      text-decoration: none; background: var(--surface); border: 1.5px solid var(--border);
+      color: var(--text-secondary); transition: var(--transition); cursor: pointer;
+    }
+    .btn-icon:active { transform: scale(0.95); }
+    .btn-icon.video { color: var(--accent); }
+    .btn-icon.video:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-icon.pdf { color: #d93d3d; }
+    .btn-icon.pdf:hover { background: #d93d3d; color: #fff; border-color: #d93d3d; }
+    .btn-icon.image { color: #0d9488; }
+    .btn-icon.image:hover { background: #0d9488; color: #fff; border-color: #0d9488; }
+    .btn-icon i { font-size: 0.9rem; }
+
+    .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+    .empty-state i { font-size: 3rem; color: var(--border); margin-bottom: 16px; }
+    .empty-state h3 { font-weight: 700; color: var(--text-primary); margin-bottom: 6px; }
+
+    
+
+    @media (max-width: 480px) {
+      .brand-text { font-size: 0.95rem; }
+      .folder-title { font-size: 0.88rem; }
+      .file-name { font-size: 0.78rem; }
+      .container { padding: 12px; }
+      .app-header { padding: 10px 14px; }
+    }
+  
+    /* ===== box style: dark page, gradient header, colourful tiles ===== */
+    :root{--bg:#0a0a10;--surface:#17171f;--surface-soft:#1d1d28;--border:rgba(255,255,255,.1);--text-primary:#fff;--text-secondary:#b4b4c8;--text-muted:#8b8ba0;--accent:#a855f7;--accent-soft:rgba(168,85,247,.22);--accent-glow:rgba(168,85,247,.25);--shadow-card:none;--shadow-hover:none}
+    body.light{--bg:#f2f6fc;--surface:#ffffff;--surface-soft:#f0f5fe;--border:#e2ecf9;--text-primary:#0b1f3b;--text-secondary:#3e5775;--text-muted:#7a90ae;--accent:#7c3aed;--accent-soft:#ede4ff;--accent-glow:rgba(124,58,237,.15)}
+    body{padding-bottom:28px}
+    .app-header{background:linear-gradient(90deg,#6366f1,#a855f7 55%,#ec4899);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0;padding:0 16px;height:62px}
+    .brand-text{color:#fff;text-transform:uppercase;font-weight:800;font-size:clamp(15px,4.4vw,21px);letter-spacing:0;line-height:1.15}
+    .brand-text small{color:rgba(255,255,255,.82);text-transform:none;font-weight:500;font-size:.68rem}
+    .header-action{background:rgba(255,255,255,.22);border:0;color:#fff;border-radius:14px}
+    .container{padding-top:22px}
+    .search-wrap{margin:0 0 22px}
+    .folder-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    @media(min-width:720px){.folder-grid{grid-template-columns:repeat(3,1fr)}}
+    .folder-card{background:linear-gradient(135deg,var(--c1),var(--c2));border:1px solid rgba(255,255,255,.2);border-radius:24px;box-shadow:0 10px 26px -16px var(--c1)}
+    .folder-card:hover{box-shadow:0 10px 26px -16px var(--c1)}
+    .folder-header{position:relative;flex-direction:column;justify-content:center;text-align:center;gap:14px;padding:24px 12px 20px;min-height:150px}
+    .folder-header:active{background:rgba(255,255,255,.12)}
+    .folder-icon{width:64px;height:64px;border-radius:20px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:1.9rem}
+    .folder-title{flex:none;color:#fff;font-size:.98rem;font-weight:700;line-height:1.25}
+    .folder-title mark{color:#111}
+    .folder-meta{position:absolute;top:10px;right:12px;background:#fff;color:#111;font-weight:800;font-size:.72rem;padding:4px 10px}
+    .folder-body{display:none}
+    .empty-state{grid-column:1/-1}
+    .sheet{position:fixed;inset:0;z-index:200;background:var(--bg);color:var(--text-primary);display:none;flex-direction:column}
+    .sheet.open{display:flex}
+    .sheet-top{flex:none;height:62px;display:flex;align-items:center;gap:12px;padding:0 14px;background:linear-gradient(90deg,#6366f1,#a855f7 55%,#ec4899)}
+    .sheet-back{border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:14px;background:rgba(255,255,255,.22);color:#fff;font-weight:700;font-size:.8rem;flex:none}
+    .sheet-top h2{color:#fff;font-size:clamp(15px,4.2vw,20px);font-weight:800;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .sheet-body{flex:1;overflow-y:auto;max-width:720px;width:100%;margin:0 auto;padding:4px 16px 40px}
+  </style>
+</head>
+<body>
+
+<div class="sheet" id="sheet">
+  <div class="sheet-top">
+    <button class="sheet-back" id="sheetBack" type="button"><i class="fas fa-chevron-left"></i> Back</button>
+    <h2 id="sheetTitle"></h2>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+</div>
+
+<header class="app-header">
+  <div class="brand">
+    <div class="brand-text">
+      English Special VOD 6.0
+      <small>by Aman Sir · Complete Course</small>
+    </div>
+  </div>
+  <div class="header-action" id="themeToggle" title="Toggle theme">
+    <i class="fas fa-moon"></i>
+  </div>
+</header>
+
+<div class="container">
+  <div class="search-wrap">
+    <i class="fas fa-search"></i>
+    <input type="text" id="searchInput" placeholder="Search grammar, vocab, tests…" autocomplete="off">
+  </div>
+  <div class="folder-grid" id="folderGrid"></div>
+</div>
+
+
+<script>
+// ================================================================
+//  RAW DATA (extracted from the original course export)
+// ================================================================
+const RAW = {
+  "topicOrder": [
+    "Introduction / Strategy",
+    "English Basics",
+    "Pronoun",
+    "Adjective",
+    "Verb",
+    "Advance Verb",
+    "Noun",
+    "Adverb",
+    "Inversion & Subjunctive Mood",
+    "Article",
+    "Subject Verb Agreement",
+    "Tense",
+    "Conjunction",
+    "Preposition",
+    "Question Tag & Superfluous",
+    "Conditional Sentences",
+    "Active Passive Voice",
+    "Narration",
+    "Parts of Speech, Clauses & Sentence Types",
+    "Transformation of Sentences",
+    "Para Jumbles (PJ)",
+    "Cloze Test",
+    "Reading Comprehension (RC)",
+    "Idioms & Phrases",
+    "Synonyms & Antonyms",
+    "One Word Substitution (OWS)",
+    "Root Words",
+    "Phrasal Verbs",
+    "Homonyms",
+    "Spelling Correction",
+    "Misc Grammar Practice",
+    "Bonus Practice Set",
+    "Pre Mock Tests",
+    "Mains Mock Tests"
+  ],
+  "topicIcons": {
+    "Introduction / Strategy": "🎬",
+    "English Basics": "📘",
+    "Pronoun": "🔤",
+    "Adjective": "🌈",
+    "Verb": "🏃",
+    "Advance Verb": "⚡",
+    "Noun": "🏷️",
+    "Adverb": "🎯",
+    "Inversion & Subjunctive Mood": "🔄",
+    "Article": "📰",
+    "Subject Verb Agreement": "🤝",
+    "Tense": "⏳",
+    "Conjunction": "🔗",
+    "Preposition": "📍",
+    "Question Tag & Superfluous": "❓",
+    "Conditional Sentences": "🌦️",
+    "Active Passive Voice": "🔊",
+    "Narration": "💬",
+    "Parts of Speech, Clauses & Sentence Types": "🧩",
+    "Transformation of Sentences": "🔃",
+    "Para Jumbles (PJ)": "🧷",
+    "Cloze Test": "📝",
+    "Reading Comprehension (RC)": "📖",
+    "Idioms & Phrases": "🗣️",
+    "Synonyms & Antonyms": "🔁",
+    "One Word Substitution (OWS)": "1️⃣",
+    "Root Words": "🌱",
+    "Phrasal Verbs": "🧲",
+    "Homonyms": "🎭",
+    "Spelling Correction": "✍️",
+    "Misc Grammar Practice": "🧠",
+    "Bonus Practice Set": "🎁",
+    "Pre Mock Tests": "🧪",
+    "Mains Mock Tests": "🏆"
+  },
+  "topics": {
+    "Introduction / Strategy": {
+      "VIDEO": [
+        {
+          "title": "COMPLETE STRATEGY || First Watch This Video | by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTZmMjE0NDcxOWRlMTYxZWVmZWQ4NWYvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Watch this first | Grammar misc. practice | by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlhMTIwMmVhMmIxYWUwNDMzMjFlNzA5L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Watch this first",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjhmNDc0YTBiN2VkZDQyZmFiMjg2MGMzL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Watch This First",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjhmNDc2MGFjYWRiM2UyNDFmZGEyYTkyL2hscy9tYXN0ZXIubTN1OA=="
+        }
+      ],
+      "PDF": []
+    },
+    "English Basics": {
+      "VIDEO": [
+        {
+          "title": "Class -1 | English Basics Lecture 01 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTcwNWY2YTcxOWRlMTYxZWUwYTJmYTgvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -2 | English Basics Lecture 02 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTcxYTc4ZDcxOWRlMTYxZWUxNzBjM2EvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -3 | English Basics Lecture 03 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTcxZmU1ZjcxOWRlMTYxZWUyYWE4YjcvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -4 | English Basics Lecture 04 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTc4MGY2YWM1NjY2NzRiZmY4ODFhNDMvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -5 | English Basics Lecture 05 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTc4ZTBlN2M1NjY2NzRiZmY4ZGFjYzMvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -6 | English Basics Lecture 06 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTdkY2VkMTRjYThjN2ZiZThmMzA5OWQvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -7 | English Basics Practice || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk3OWY3NzFjNTY2Njc0YmZmOTc2MTc4L2hscy9tYXN0ZXIubTN1OA=="
+        }
+      ],
+      "PDF": [
+        {
+          "title": "Class -1 | English Basics Lecture 01 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9CYXNpY3MgTGVjLTEgd2l0aG91dCBhbm5vdGF0aW9uLnBkZg=="
+        },
+        {
+          "title": "Class -1 | English Basics Lecture 01 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9CQVNJQyBMRUMtMSBXSVRIIEFOTk9UQVRJT05TLnBkZg=="
+        },
+        {
+          "title": "Class -2 | English Basics Lecture 02 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9CYXNpY3MgTGVjLTIgd2l0aG91dCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class -2 | English Basics Lecture 02 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9CYXNpY3MgTGVjLTIgd2l0aCBhbm5vdGF0aW9ucyAgLnBkZg=="
+        },
+        {
+          "title": "Class -3 | English Basics Lecture 03 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9CYXNpY3MgbGVjLTMgd2l0aG91dCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class -3 | English Basics Lecture 03 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9CYXNpY3MgbGVjLTMgd2l0aCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class -4 | English Basics Lecture 04 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9CYXNpY3MgbGVjIDA0IHdpdGggYW5ub3RhdGlvbnMucGRm"
+        },
+        {
+          "title": "Class -4 | English Basics Lecture 04 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9CYXNpY3MgbGVjIDA0IHdpdGhvdXQgYW5ub3RhdGlvbnMucGRm"
+        },
+        {
+          "title": "Class -5 | English Basics Lecture 05 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9CYXNpY3MgbGVjLSA1IHdpdGhvdXQgYW5ub3RhdGlvbnMucGRm"
+        },
+        {
+          "title": "Class -5 | English Basics Lecture 05 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9CYXNpY3MgbGVjLSA1IHdpdGggYW5ub3RhdGlvbnMucGRm"
+        },
+        {
+          "title": "Class -6 | English Basics Lecture 06 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9CYXNpY3MgLTYgd2l0aCBhbm5vdGF0aW9ucyAucGRm"
+        },
+        {
+          "title": "Class -6 | English Basics Lecture 06 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9CYXNpY3MgLTYgd2l0aG91dCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class -7 | English Basics Practice || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9iYXNpY3MgcHJhY3RpY2Ugc2hlZXQucGRm"
+        },
+        {
+          "title": "Class -7 | English Basics Practice || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9CQVNJQ1MgUFJBQ1RJQ0UgLnBkZg=="
+        }
+      ]
+    },
+    "Pronoun": {
+      "VIDEO": [
+        {
+          "title": "Class -8 | English Pronoun lec -1 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTdlZDQ5YzRjYThjN2ZiZThmNjM0Y2QvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -9 | English Pronoun lec -2 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTdmYTJhODRjYThjN2ZiZThmYjE5YmIvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -10 | English Pronoun lec -3 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTgwOTQ1ZDRjYThjN2ZiZTgwNGFhNjgvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -11 | English Pronoun lec -4 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTgyZTU1MjRjYThjN2ZiZTgxYTU4ODEvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -12 | English Pronoun lec -5 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTg1ODNmYzBkZjRmZmQyYjlhN2FkNzkvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -13 | English Pronoun lec -6 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTg2ZmM5MDViNjFiNWZlMDBmZDE3YmUvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -14 | English Pronoun lec -7 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTg5YWIxNzViNjFiNWZlMDAwOTU5OTMvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -15 | English Pronoun lec -8 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OThiNzQzM2EwMDM2NzlmYjhhZGMzY2QvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -16 | English Pronoun lec -9 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OThjNzI3NGEwMDM2NzlmYjhjMTE2OGYvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -17 | English Pronoun lec -10 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTkwNGVkZjQ2NmU4MzYxYTRmYzQzYmUvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -18 | English Pronoun lec -11 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5MjA1ZmFlMjNmMWRjMGU1MmM0MDEzL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class -19 | English Pronoun lec -12 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTkzZjUwOWUyM2YxZGMwZTUzZjEyYjEvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class- 20 | English | Pronoun practice class | by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjljYmE2ZjNjN2YzYjdlM2ZiODIwZjVhL2hscy9tYXN0ZXIubTN1OA=="
+        }
+      ],
+      "PDF": [
+        {
+          "title": "Class -8 | English Pronoun lec -1 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Qcm9ub3VuIGxlYy0xIHdpdGhvdXQgYW5ub3RhdGlvbnMucGRm"
+        },
+        {
+          "title": "Class -8 | English Pronoun lec -1 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Qcm9ub3VuIGxlYy0xIHdpdGggYW5ub3RhdGlvbnMucGRm"
+        },
+        {
+          "title": "Class -9 | English Pronoun lec -2 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Qcm9ub3VuIGxlYy0yIHdpdGggYW5ub3RhdGlvbnMucGRm"
+        },
+        {
+          "title": "Class -9 | English Pronoun lec -2 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Qcm9ub3VuIGxlYy0yIHdpdGhvdXQgYW5ub3RhdGlvbnMucGRm"
+        },
+        {
+          "title": "Class -9 | English Pronoun lec -2 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Qcm9ub3VuIGxlYy0zIHdpdGggYW5ub3RhdGlvbnMgLnBkZg=="
+        },
+        {
+          "title": "Class -9 | English Pronoun lec -2 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Qcm9ub3VuIGxlYy0zIHdpdGhvdXQgYW5ub3RhdGlvbnMgLnBkZg=="
+        },
+        {
+          "title": "Class -10 | English Pronoun lec -3 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Qcm9ub3VuIGxlYy0zIHdpdGggYW5ub3RhdGlvbnMgLnBkZg=="
+        },
+        {
+          "title": "Class -10 | English Pronoun lec -3 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Qcm9ub3VuIGxlYy0zIHdpdGhvdXQgYW5ub3RhdGlvbnMgLnBkZg=="
+        },
+        {
+          "title": "Class -11 | English Pronoun lec -4 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Qcm9ub3VuIGxlYy00IHdpdGggYW5ub3RhdGlvbnMucGRm"
+        },
+        {
+          "title": "Class -11 | English Pronoun lec -4 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Qcm9ub3VuIGxlYy00IHdpdGhvdXQgYW5ub3RhdGlvbnMucGRm"
+        },
+        {
+          "title": "Class -12 | English Pronoun lec -5 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Qcm9ub3VuIGxlYy01IHdpdGggYW5ub3RhdGlvbnMucGRm"
+        },
+        {
+          "title": "Class -12 | English Pronoun lec -5 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Qcm9ub3VuIGxlYy01IHdpdGhvdXQgYW5ub3RhdGlvbnMucGRm"
+        },
+        {
+          "title": "Class -13 | English Pronoun lec -6 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Qcm9ub3VuIGxlYy02IHdpdGhvdXQgYW5ub3RhdGlvbnMucGRm"
+        },
+        {
+          "title": "Class -13 | English Pronoun lec -6 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Qcm9ub3VuIGxlYy02IHdpdGggYW5ub3RhdGlvbnMucGRm"
+        },
+        {
+          "title": "Class -14 | English Pronoun lec -7 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Qcm9ub3VuIGxlYy03IHdpdGhvdXQgYW5ub3RhdGlvbnMucGRm"
+        },
+        {
+          "title": "Class -14 | English Pronoun lec -7 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Qcm9ub3VuIGxlYy03IHdpdGggYW5ub3RhdGlvbnMucGRm"
+        },
+        {
+          "title": "Class -15 | English Pronoun lec -8 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Qcm9ub3VuIGxlYy04IHdpdGhvdXQgYW5ub3RhdGlvbnMgKDEpICgxKS5wZGY="
+        },
+        {
+          "title": "Class -15 | English Pronoun lec -8 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Qcm9ub3VuIGxlYy04IHdpdGggYW5ub3RhdGlvbnMgKDEpLnBkZg=="
+        },
+        {
+          "title": "Class -16 | English Pronoun lec -9 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Qcm9ub3VuIGxlYy05IHdpdGhvdXQgYW5ub3RhdGlvbnMucGRm"
+        },
+        {
+          "title": "Class -16 | English Pronoun lec -9 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Qcm9ub3VuIGxlYy05IHdpdGggYW5ub3RhdGlvbnMgLnBkZg=="
+        },
+        {
+          "title": "Class -17 | English Pronoun lec -10 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Qcm9ub3VuIGxlYy0xMCB3aXRoIGFubm90YXRpb25zICgxKS5wZGY="
+        },
+        {
+          "title": "Class -17 | English Pronoun lec -10 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Qcm9ub3VuIGxlYy0xMCB3aXRob3V0IGFubm90YXRpb25zICgxKS5wZGY="
+        },
+        {
+          "title": "Class -18 | English Pronoun lec -11 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Qcm9ub3VuIGxlYy0xMSB3aXRoIGFubm90YXRpb25zICgxKS5wZGY="
+        },
+        {
+          "title": "Class -18 | English Pronoun lec -11 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Qcm9ub3VuIGxlYy0xMSB3aXRob3V0IGFubm90YXRpb25zICgxKS5wZGY="
+        },
+        {
+          "title": "Class -19 | English Pronoun lec -12 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Qcm9ub3VuIGxlYy0xMiB3aXRoIGFubm90YXRpb25zIC5wZGY="
+        },
+        {
+          "title": "Class -19 | English Pronoun lec -12 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Qcm9ub3VuIGxlYy0xMiB3aXRob3V0IGFubm90YXRpb25zIC5wZGY="
+        },
+        {
+          "title": "Class- 20 | English | Pronoun practice class | by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODk3OTA5Nzg4LVByb25vdW5fcHJhY3RpY2Vfc2xpZGVzXy5wZGY="
+        },
+        {
+          "title": "Class- 20 | English | Pronoun practice class | by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODk3ODYyMTUxLVBST05PVU5fUFJBQ1RJQ0VfU0hFRVQucGRm"
+        },
+        {
+          "title": "Class- 20 | English | Pronoun practice class | by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Qcm9ub3VuIFBZUXMgQ09OQ0lTRSBTSEVFVC0xLnBkZg=="
+        }
+      ]
+    },
+    "Adjective": {
+      "VIDEO": [
+        {
+          "title": "Class -21 | English Adjective lec-1 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTk1ODk1ZDM5OTc1NmQ0OTI0YWVjYzAvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -22 | English Adjective lec-2 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTlkNDI3MmE3NDZjZTM3MjY3ODIyMDAvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -23 | English Adjective lec-3 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTllODI0NTM5OTc1NmQ0OTJhNDYxOTAvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -24 | English Adjective lec-4 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTlmYWQ1N2EyYjFhZTA0MzMxNTc2NGQvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -25 | English Adjective lec-5 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OWE4ZTRlZGEyYjFhZTA0MzMzZDM2YmIvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -26 || English Adjective Practice || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjkxOWQ2ZTc5MzJjMGRlYjcwNmJiMGVjL2hscy9tYXN0ZXIubTN1OA=="
+        }
+      ],
+      "PDF": [
+        {
+          "title": "Class -21 | English Adjective lec-1 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BZGplY3RpdmUgbGVjLTEgd2l0aG91dCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class -21 | English Adjective lec-1 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BZGplY3RpdmUgbGVjLTEgd2l0aCBhbm5vdGF0aW9ucyAucGRm"
+        },
+        {
+          "title": "Class -22 | English Adjective lec-2 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BZGplY3RpdmUgbGVjLTIgd2l0aG91dCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class -22 | English Adjective lec-2 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BZGplY3RpdmUgbGVjLTIgd2l0aCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class -23 | English Adjective lec-3 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BZGplY3RpdmUgbGVjLTMgd2l0aG91dCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class -23 | English Adjective lec-3 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BZGplY3RpdmUgbGVjLTMgd2l0aCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class -24 | English Adjective lec-4 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BZGplY3RpdmUgbGVjLTQgd2l0aCBhbm5vdGF0aW9ucyAoMSkucGRm"
+        },
+        {
+          "title": "Class -24 | English Adjective lec-4 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BZGplY3RpdmUgbGVjLTQgd2l0aG91dCBhbm5vdGF0aW9ucyAoMSkucGRm"
+        },
+        {
+          "title": "Class -25 | English Adjective lec-5 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BZGplY3RpdmUgbGVjLTUgd2l0aG91dCBhbm5vdGF0aW9ucyAoMSkucGRm"
+        },
+        {
+          "title": "Class -25 | English Adjective lec-5 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BZGplY3RpdmUgbGVjLTUgd2l0aCBhbm5vdGF0aW9ucyAoMSkucGRm"
+        },
+        {
+          "title": "Class -26 || English Adjective Practice || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BZGplY3RpdmUgUHJhY3RpY2Ugc2hlZXQucGRm"
+        },
+        {
+          "title": "Class -26 || English Adjective Practice || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BREpFQ1RJVkUgUFJBQ1RJQ0UgU0xJREVTLnBkZg=="
+        },
+        {
+          "title": "Class -26 || English Adjective Practice || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BREpFQ1RJVkUgUFlRcyBDT05DSVNFIFNIRUVULTIucGRm"
+        }
+      ]
+    },
+    "Verb": {
+      "VIDEO": [
+        {
+          "title": "Class -27 | English Verb Lec -1 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OWE5Y2U1M2EyYjFhZTA0MzM0MjI5ZTkvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -28 | English Verb Lec -2 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OWFiMWMwZWEyYjFhZTA0MzM0ZDg3NDMvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -29 | English Verb Lec -3 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OWFkYzlmOGEyYjFhZTA0MzM2ZjliY2UvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -30 | English | Verb (Modals) lec -4 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OWFmNmJlNGEyYjFhZTA0MzNhODNmMTgvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -31 | English| verb (Modals) Lec - 2 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OWIxMDBjMjlkMTQ0NjZjZDA5ZWNjZjYvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -32 | English Verb Practice || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjkyODBjMjdkZDI1OGZkMzIzMWFhN2EzL2hscy9tYXN0ZXIubTN1OA=="
+        }
+      ],
+      "PDF": [
+        {
+          "title": "Class -27 | English Verb Lec -1 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9WZXJiIGxlYy0xIHdpdGhvdXQgYW5ub3RhdGlvbnMgKDEpLnBkZg=="
+        },
+        {
+          "title": "Class -27 | English Verb Lec -1 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9WZXJiIGxlYy0xIHdpdGggYW5ub3RhdGlvbnMgKDEpLnBkZg=="
+        },
+        {
+          "title": "Class -28 | English Verb Lec -2 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9WZXJiIGxlYy0yIHdpdGhvdXQgYW5ub3RhdGlvbnMucGRm"
+        },
+        {
+          "title": "Class -28 | English Verb Lec -2 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9WZXJiIGxlYy0yIHdpdGggYW5ub3RhdGlvbnMucGRm"
+        },
+        {
+          "title": "Class -28 | English Verb Lec -2 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9WZXJiIGZvcm1zLnBkZg=="
+        },
+        {
+          "title": "Class -29 | English Verb Lec -3 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9WZXJiIGxlYy0zIHdpdGggYW5ub3RhdGlvbnMucGRm"
+        },
+        {
+          "title": "Class -29 | English Verb Lec -3 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9WZXJiIGxlYy0zIHdpdGhvdXQgYW5ub3RhdGlvbnMucGRm"
+        },
+        {
+          "title": "Class -30 | English | Verb (Modals) lec -4 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Nb2RhbCBsZWMtMSB3aXRoIGFubm90YXRpb25zICgxKS5wZGY="
+        },
+        {
+          "title": "Class -30 | English | Verb (Modals) lec -4 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Nb2RhbCBsZWMtMSB3aXRob3V0IGFubm90YXRpb25zICgxKS5wZGY="
+        },
+        {
+          "title": "Class -31 | English| verb (Modals) Lec - 2 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9NT0RFTCBMRUMtMiBXSVRIT1VUIEFOTk9UQVRJT04ucGRm"
+        },
+        {
+          "title": "Class -31 | English| verb (Modals) Lec - 2 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9NT0RFTCBMRUMtMiBXSVRIIEFOTk9UQVRJT04ucGRm"
+        },
+        {
+          "title": "Class -32 | English Verb Practice || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DbGFzcyAtNCBQcmFjdGljZSBzaGVldC5wZGY="
+        },
+        {
+          "title": "Class -32 | English Verb Practice || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9NQUlOUyBDTEFTUy00IHNsaWRlcy5wZGY="
+        },
+        {
+          "title": "Class -32 | English Verb Practice || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzczNTg4Njk0MTYyLVZFUkJfUFlRc18ucGRm"
+        }
+      ]
+    },
+    "Advance Verb": {
+      "VIDEO": [
+        {
+          "title": "Class-62 || English || Advance verb 01 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTY0YjQ2YzJmZWNhMjBmODEwNzlkZmIvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class-63 || English || Advance verb 02 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTY2OGJlYzJmZWNhMjBmODExYThmNjEvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class-64 || English || Advance verb 03 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTY3ZDk5NTJmZWNhMjBmODExZjgwOGQvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class-65 || English || Advance verb practice || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk2YjI3N2Q3MTlkZTE2MWVlZTkxMDdmL2hscy9tYXN0ZXIubTN1OA=="
+        }
+      ],
+      "PDF": [
+        {
+          "title": "Class-62 || English || Advance verb 01 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BZHZhbmNlIHZlcmIgbGVjIC0xIHdpdGhvdXQgYW5ub3RhdGlvbnMucGRm"
+        },
+        {
+          "title": "Class-62 || English || Advance verb 01 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BZHZhbmNlIHZlcmIgbGVjIC0xIHdpdGggYW5ub3RhdGlvbnMucGRm"
+        },
+        {
+          "title": "Class-63 || English || Advance verb 02 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BZHZhbmNlIHZlcmIgbGVjIC0yIHdpdGggYW5ub3RhdGlvbnMucGRm"
+        },
+        {
+          "title": "Class-63 || English || Advance verb 02 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BZHZhbmNlIHZlcmIgbGVjIC0yIHdpdGhvdXQgYW5ub3RhdGlvbnMucGRm"
+        },
+        {
+          "title": "Class-64 || English || Advance verb 03 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BZHZhbmNlIHZlcmIgbGVjIC0zIHdpdGggYW5ub3RhdGlvbnMucGRm"
+        },
+        {
+          "title": "Class-64 || English || Advance verb 03 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BZHZhbmNlIHZlcmIgbGVjIC0zIHdpdGhvdXQgYW5ub3RhdGlvbnMucGRm"
+        },
+        {
+          "title": "Class-65 || English || Advance verb practice || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9hZHZhbmNlIHZlcmIgcHJhY3RpY2Ugc2xpZGUgMDEucGRm"
+        },
+        {
+          "title": "Class-65 || English || Advance verb practice || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9hZHZhbmNlIHZlcmIgcHJhY3RpY2Ugc2xpZGUucGRm"
+        },
+        {
+          "title": "Class-65 || English || Advance verb practice || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BZHZhbmNlIFByYWN0aWNlIHNoZWV0IDAxLnBkZg=="
+        }
+      ]
+    },
+    "Noun": {
+      "VIDEO": [
+        {
+          "title": "Class -33 | English Noun lec-1 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OWIzMDdmNDlkMTQ0NjZjZDBjMGVkMjAvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -34 | English Noun lec-02 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjliNzk0YzBmZTdjOTAyMzk5Njk2YzEyL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class -35 | English Noun lec-3 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OWI3NWZiMjlkMTQ0NjZjZDBlNzQwMTQvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -36 | English Noun practice || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjkyZDJhYjNkZDI1OGZkMzIzMzRhNjY0L2hscy9tYXN0ZXIubTN1OA=="
+        }
+      ],
+      "PDF": [
+        {
+          "title": "Class -33 | English Noun lec-1 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Ob3VuIGxlYy0xIHdpdGggYW5ub3RhdGlvbnMgKDEpLnBkZg=="
+        },
+        {
+          "title": "Class -33 | English Noun lec-1 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Ob3VuIGxlYy0xIHdpdGhvdXQgYW5ub3RhdGlvbnMgKDEpLnBkZg=="
+        },
+        {
+          "title": "Class -34 | English Noun lec-02 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Ob3VuIGxlYy0yIHdpdGggYW5ub3RhdGlvbnMgLnBkZg=="
+        },
+        {
+          "title": "Class -34 | English Noun lec-02 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Ob3VuIGxlYy0yIHdpdGhvdXQgYW5ub3RhdGlvbnMgKDEpLnBkZg=="
+        },
+        {
+          "title": "Class -35 | English Noun lec-3 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Ob3VuIGxlYy0zIHdpdGhvdXQgYW5ub3RhdGlvbnMgKDEpLnBkZg=="
+        },
+        {
+          "title": "Class -35 | English Noun lec-3 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Ob3VuIGxlYy0zIHdpdGggYW5ub3RhdGlvbnMgKDEpLnBkZg=="
+        },
+        {
+          "title": "Class -36 | English Noun practice || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9OT1VOIFBSQUNUSUNFIFNIRUVULnBkZg=="
+        },
+        {
+          "title": "Class -36 | English Noun practice || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9OT1VOIFBSQUNUSUNFIFNMSURFUy5wZGY="
+        },
+        {
+          "title": "Class -36 | English Noun practice || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Ob3VuIFBZUXMgQ09OQ0lTRSBTSEVFVC00LnBkZg=="
+        }
+      ]
+    },
+    "Adverb": {
+      "VIDEO": [
+        {
+          "title": "Class -37 | English Adverb lec -1 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OWI4ZTIwMGRiZjRmYTI3Y2Y3OWE0ZDMvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -38 | English Adverb lec -2 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OWJhMzExNWE5NjA0ODExMmY0MWY2YzQvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -39 | English Adverb lec -3 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OWJiYzYwYzAyYjA3Y2JjMzJmNjQ5ODYvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class-41 | English| Adverb practice | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OGZmOTY0NWYxNzliOTM1YjFmYjdiMWMvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        }
+      ],
+      "PDF": [
+        {
+          "title": "Class -37 | English Adverb lec -1 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BZHZlcmIgbGVjLTEgd2l0aCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class -37 | English Adverb lec -1 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BZHZlcmIgbGVjLTEgd2l0aG91dCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class -38 | English Adverb lec -2 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BZHZlcmIgbGVjLTIgd2l0aG91dCBhbm5vdGF0aW9ucyAoMSkucGRm"
+        },
+        {
+          "title": "Class -38 | English Adverb lec -2 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BZHZlcmIgbGVjLTIgd2l0aCBhbm5vdGF0aW9ucyAoMSkucGRm"
+        },
+        {
+          "title": "Class -39 | English Adverb lec -3 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BZHZlcmIgbGVjLTMgd2l0aCBhbm5vdGF0aW9ucyBfLnBkZg=="
+        },
+        {
+          "title": "Class -39 | English Adverb lec -3 || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BZHZlcmIgbGVjLTMgd2l0aG91dCBhbm5vdGF0aW9ucyBfLnBkZg=="
+        },
+        {
+          "title": "Class-41 | English| Adverb practice | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTEFTUy00MSBQUkFDVElDRSBTSEVFVC5wZGY="
+        },
+        {
+          "title": "Class-41 | English| Adverb practice | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9jbGFzcyA0MSBhZHZlcmIgcHJhY3RpY2Ugc2xpZGVzLnBkZg=="
+        },
+        {
+          "title": "Class-41 | English| Adverb practice | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BRFZFUkIgUFlRcyBDT05DSVNFIFNIRUVULTUucGRm"
+        }
+      ]
+    },
+    "Inversion & Subjunctive Mood": {
+      "VIDEO": [
+        {
+          "title": "Class -40 | English Inversion + Subjective Mode || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OWJkZTMxMTcxM2M4ZTc2M2Q1YzFlYzYvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        }
+      ],
+      "PDF": [
+        {
+          "title": "Class -40 | English Inversion + Subjective Mode || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9JbnZlcnNpb24gKyBQciBzdWJqIG1vb2Qgd2l0aCBhbm5vdGF0aW9ucyAoMSkucGRm"
+        },
+        {
+          "title": "Class -40 | English Inversion + Subjective Mode || by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9JbnZlcnNpb24gKyBQciBzdWJqIG1vb2Qgd2l0aG91dCBhbm5vdGF0aW9ucyAoMSkucGRm"
+        }
+      ]
+    },
+    "Article": {
+      "VIDEO": [
+        {
+          "title": "Class-42 | English| Article Lecture-1 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTM3ZjNiODYzODU1MTdhZmFhNmYyYTEvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class-43 | English| Article Lecture-2 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTM5M2E5YTYzODU1MTdhZmFlZDlhNzQvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class-44 | English| Article Practice | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTAyMjkyMGY0OGQxY2FmZmQ3YWVhYjYvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        }
+      ],
+      "PDF": [
+        {
+          "title": "Class-42 | English| Article Lecture-1 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BcnRpY2xlcyBsZWMtMSB3aXRoIGFubm90YXRpb25zLnBkZg=="
+        },
+        {
+          "title": "Class-42 | English| Article Lecture-1 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BcnRpY2xlcyBsZWMtMSB3aXRob3V0IGFubm90YXRpb25zLnBkZg=="
+        },
+        {
+          "title": "Class-43 | English| Article Lecture-2 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BcnRpY2xlcyBsZWMtMiB3aXRoIGFubm90YXRpb25zLnBkZg=="
+        },
+        {
+          "title": "Class-43 | English| Article Lecture-2 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BcnRpY2xlcyBsZWMtMiB3aXRob3V0IGFubm90YXRpb25zLnBkZg=="
+        },
+        {
+          "title": "Class-44 | English| Article Practice | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9jbGFzcyA0NSBhcnRpY2xlIHByYWN0aWNlIHNoZWV0Li5wZGY="
+        },
+        {
+          "title": "Class-44 | English| Article Practice | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzY5NTM0OTk4NDYzLU1BSU5TX0NMQVNTLTExX1NMSURFU18oMSkucGRm"
+        },
+        {
+          "title": "Class-44 | English| Article Practice | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9jbGFzcyA0NSBhcnRpY2xlIHByYWN0aWNlIHNsaWRlcy5wZGY="
+        },
+        {
+          "title": "Class-44 | English| Article Practice | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BUlRJQ0xFIFBZUXMgQ09OQ0lTRSBTSEVFVC02LnBkZg=="
+        }
+      ]
+    },
+    "Subject Verb Agreement": {
+      "VIDEO": [
+        {
+          "title": "Class-45 | English| Subject Verb Agreement 01  | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTNjMDJlNDYzODU1MTdhZmE0Y2ZjYjkvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class-46 | English| Subject Verb Agreement 02 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTNkMTAwODYzODU1MTdhZmFiYTQyNWUvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class-47 || English || Subject Verb Agreement Practice  || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk0MTA3YzQ2Mzg1NTE3YWZhMTZhYTFjL2hscy9tYXN0ZXIubTN1OA=="
+        }
+      ],
+      "PDF": [
+        {
+          "title": "Class-45 | English| Subject Verb Agreement 01  | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9zdWIgdmVyYiBhZ3JlZW1lbnQgLTEgd2l0aCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class-45 | English| Subject Verb Agreement 01  | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9zdWIgdmVyYiBhZ3JlZW1lbnQgLTEgd2l0aG91dCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class-46 | English| Subject Verb Agreement 02 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TVkEgd2l0aCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class-46 | English| Subject Verb Agreement 02 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DbGFzcyA0NiBTVkEgd2l0aG91dCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class-47 || English || Subject Verb Agreement Practice  || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTEFTUyA0NiBTVUJKRUNUIFZBUkIgQUdSRUVNRU5UIFNIRUVULnBkZg=="
+        },
+        {
+          "title": "Class-47 || English || Subject Verb Agreement Practice  || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTEFTUyA0NiBTVkEgUFJBQ1RJQ0UgU0xJREVTLi5wZGY="
+        },
+        {
+          "title": "Class-47 || English || Subject Verb Agreement Practice  || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0OTc5NzU2MDQzLVNWQV9QWVFzXy5wZGY="
+        }
+      ]
+    },
+    "Tense": {
+      "VIDEO": [
+        {
+          "title": "Class-48 || English || Tense 01 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTNmZjc4NjYzODU1MTdhZmFmYzFiNWQvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class-49 || English || Tense 02 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTQxMWZjNDYzODU1MTdhZmFmNWI5M2EvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class-50 || English || Tense 03 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTQzZTNmYzYzODU1MTdhZmE1ZjFhMjAvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class-51 || English || Tense 04 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTQ4ZGVkZDZiY2M5N2UwOWVkZDk1ZDIvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class-52 || English || Tense Practice || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk0YmI4NmMyZmVjYTIwZjgxN2I4Y2NlL2hscy9tYXN0ZXIubTN1OA=="
+        }
+      ],
+      "PDF": [
+        {
+          "title": "Class-48 || English || Tense 01 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9UZW5zZSBsZWMgLTEgd2l0aG91dCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class-48 || English || Tense 01 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9UZW5zZSBsZWMgLTEgd2l0aCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class-49 || English || Tense 02 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9UZW5zZSBsZWMgLTIgd2l0aG91dCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class-49 || English || Tense 02 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9UZW5zZSBsZWMgLTIgd2l0aCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class-50 || English || Tense 03 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9UZW5zZSBsZWMgLTMgd2l0aCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class-50 || English || Tense 03 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9UZW5zZSBsZWMgLTMgd2l0aG91dCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class-51 || English || Tense 04 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9UZW5zZSBsZWMgLTQgd2l0aG91dCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class-51 || English || Tense 04 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9UZW5zZSBsZWMgLTQgd2l0aCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class-52 || English || Tense Practice || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTEFTUy01Ml9QUkFDVElDRV9TSEVFVCBUZW5zZS5wZGY="
+        },
+        {
+          "title": "Class-52 || English || Tense Practice || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9FbmdsaXNoIENMQVNTLTUyIFNMSURFUy0xIFRlbnNlLnBkZg=="
+        },
+        {
+          "title": "Class-52 || English || Tense Practice || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9FbmdsaXNoIENMQVNTLTUyX1NMSURFcyB0ZW5zZS5wZGY="
+        }
+      ]
+    },
+    "Conjunction": {
+      "VIDEO": [
+        {
+          "title": "Class-53 || English || Conjunction 01 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTQ5N2YzMmIzOGRiODY3NGJlYWNmNGIvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class-54 || English || Conjunction 02 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTRhOGU3NGIzOGRiODY3NGI5ZWQ3NGEvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class-55 || English || Conjunction Practice || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk0YmI4Y2YyZmVjYTIwZjgxN2JjMjQwL2hscy9tYXN0ZXIubTN1OA=="
+        }
+      ],
+      "PDF": [
+        {
+          "title": "Class-53 || English || Conjunction 01 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Db25qdW5jdGlvbiBsZWMgLTEgd2l0aCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class-53 || English || Conjunction 01 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Db25qdW5jdGlvbiBsZWMgLTEgd2l0aG91dCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class-54 || English || Conjunction 02 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Db25qdW5jdGlvbiBsZWMgMDIgd2l0aG91dCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class-54 || English || Conjunction 02 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Db25qdW5jdGlvbiBsZWMgMDIgd2l0aCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class-55 || English || Conjunction Practice || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTEFTUy01NSBQUkFDVElDRSBTSEVFVC5wZGY="
+        },
+        {
+          "title": "Class-55 || English || Conjunction Practice || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTEFTUy01NSBTTElERVMucGRm"
+        },
+        {
+          "title": "Class-55 || English || Conjunction Practice || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTEFTUy01NSBTTElERVMtMS5wZGY="
+        }
+      ]
+    },
+    "Preposition": {
+      "VIDEO": [
+        {
+          "title": "Class-56 || English || Preposition Lec -1 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTUxN2JmN2I1NGNhZGViNjE4MGM3OWUvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class-57 || English || Preposition Lec -2 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk1ZGZlMzAyZmVjYTIwZjgxZDViMGMyL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class-58 || English || Preposition Lec -3 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTYxMzA4YjJmZWNhMjBmODFmNmY0NzkvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class-59 || English || Preposition Lec -4 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTYzZjc3ZTJmZWNhMjBmODEwNDAxNWUvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class- 60 | English | preposition lec-5 | fixed preposition | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk3OGFiMzE1ZTY4MzY5ZDczNGI4ZTI3L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class-61 || English || Preposition Practice || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk2NjA3MTcyZmVjYTIwZjgxMTY2MDc3L2hscy9tYXN0ZXIubTN1OA=="
+        }
+      ],
+      "PDF": [
+        {
+          "title": "Class-56 || English || Preposition Lec -1 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QcmVwb3NpdGlvbiBsZWMgMDEgd2l0aCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class-56 || English || Preposition Lec -1 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QcmVwb3NpdGlvbiBsZWMgMDEgd2l0aG91dCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class-57 || English || Preposition Lec -2 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QcmVwb3NpdGlvbiBsZWMgLTIgd2l0aCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class-57 || English || Preposition Lec -2 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QcmVwb3NpdGlvbiBsZWMgLTIgd2l0aG91dCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class-58 || English || Preposition Lec -3 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QcmVwb3NpdGlvbiBsZWMgMDMgd2l0aCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class-58 || English || Preposition Lec -3 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QcmVwb3NpdGlvbiBsZWMgMDMgd2l0aG91dCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class-59 || English || Preposition Lec -4 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QcmVwb3NpdGlvbiBsZWMgMDQgd2l0aCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class-59 || English || Preposition Lec -4 || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QcmVwb3NpdGlvbiBsZWMgMDQgd2l0aG91dCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class- 60 | English | preposition lec-5 | fixed preposition | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9GSVhFREVEIFBSRVBPU1RJT04gVVBEQVRFRCBGSUxFLnBkZg=="
+        },
+        {
+          "title": "Class- 60 | English | preposition lec-5 | fixed preposition | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QcmVwb3NpdGlvbiBQcmFjdGljZSBzaGVldC5wZGY="
+        },
+        {
+          "title": "Class-61 || English || Preposition Practice || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9NQUlOUyBDTEFTUy0xOSBTTElERVMgKDEpLnBkZg=="
+        },
+        {
+          "title": "Class-61 || English || Preposition Practice || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzY5NTM1NjU5Njk1LU1BSU5TX0NMQVNTLTE5X1NMSURFUy5wZGY="
+        },
+        {
+          "title": "Class-61 || English || Preposition Practice || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9NQUlOUyBDTEFTUy0xOSBQUkFDVElDRSBTSEVFVC5wZGY="
+        },
+        {
+          "title": "Class-61 || English || Preposition Practice || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QcmVwb3NpdGlvbiBQcmFjdGljZSBzaGVldC5wZGY="
+        }
+      ]
+    },
+    "Question Tag & Superfluous": {
+      "VIDEO": [
+        {
+          "title": "Class-66 || English || Question tags || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTZmMGE5NDcxOWRlMTYxZWVmOWQ2OTYvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class-67 || English || Superfluous || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTZmZDM2MjcxOWRlMTYxZWUwOGNiMTYvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class 68 || English || Que. Tag and superfluous practice || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk3NjMxOWJiMjRjODhiYWMxODViZDIwL2hscy9tYXN0ZXIubTN1OA=="
+        }
+      ],
+      "PDF": [
+        {
+          "title": "Class-66 || English || Question tags || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9RdWVzdGlvbiB0YWcgd2l0aCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class-66 || English || Question tags || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9RdWVzdGlvbiB0YWcgd2l0aG91dCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class-67 || English || Superfluous || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TdXBlcmZsdW91cyB3aXRob3V0IGFubm90YXRpb25zLnBkZg=="
+        },
+        {
+          "title": "Class-67 || English || Superfluous || by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TdXBlcmZsdW91cyB3aXRoIGFubm90YXRpb25zLnBkZg=="
+        },
+        {
+          "title": "Class 68 || English || Que. Tag and superfluous practice || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9RIFQgYW5kIHN1cGVyZmx1b3VzIHByYWN0aWNlIHNoZWV0LnBkZg=="
+        },
+        {
+          "title": "Class 68 || English || Que. Tag and superfluous practice || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9RIFQgYW5kIHN1cGVyZmx1b3VzIHNsaWRlcyB3aXRoIGFubm8ucGRm"
+        },
+        {
+          "title": "Class 68 || English || Que. Tag and superfluous practice || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9RIFQgYW5kIHN1cGVyZmx1b3VzIHNsaWRlcyB3aXRob3V0IGFubm8ucGRm"
+        }
+      ]
+    },
+    "Conditional Sentences": {
+      "VIDEO": [
+        {
+          "title": "Class 70 || English || Conditional practice|| Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk3NWE4OTE2YmYzNTNiNmRjYTgwY2I4L2hscy9tYXN0ZXIubTN1OA=="
+        }
+      ],
+      "PDF": [
+        {
+          "title": "Class 70 || English || Conditional practice|| Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9jb25kaXRpb25hbCBwcmFjdGljZSBzbGlkZS5wZGY="
+        },
+        {
+          "title": "Class 70 || English || Conditional practice|| Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9jb25kaXRpb25hbCBwcmFjdGljZSBzbGlkZSB3aXRoIGFubm8ucGRm"
+        },
+        {
+          "title": "Class 70 || English || Conditional practice|| Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9jb25kaXRpb25hbCBwcmFjdGljZSBzaGVldC5wZGY="
+        }
+      ]
+    },
+    "Active Passive Voice": {
+      "VIDEO": [
+        {
+          "title": "Class 71 || English || Voice lec -1 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTc4ZTBhYmM1NjY2NzRiZmY4ZDkxMDQvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class 72 || English || Voice lec -2 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTc5Y2NiN2M1NjY2NzRiZmY5NGVjMjYvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class 73 || English || Voice lec -3 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk4MDc5OGY0Y2E4YzdmYmU4MDIzYmQyL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class 74 || English || Voice practice part- 1|| Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk4MWNmM2I0Y2E4YzdmYmU4MTMzNDc4L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class 75 || English || Voice Practice set 02 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk4MjJjMGFjNDBiNGM0Y2VmNmQ2NTRhL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class 76 || English || Voice Practice set 03 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk4MTllNGE0Y2E4YzdmYmU4MGQ0MjVlL2hscy9tYXN0ZXIubTN1OA=="
+        }
+      ],
+      "PDF": [
+        {
+          "title": "Class 71 || English || Voice lec -1 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy92b2ljZSBsZWMtMSB3aXRoIGFubm90YXRpb25zLnBkZg=="
+        },
+        {
+          "title": "Class 71 || English || Voice lec -1 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy92b2ljZSBsZWMtMSB3aXRob3V0IGFubm90YXRpb25zLnBkZg=="
+        },
+        {
+          "title": "Class 72 || English || Voice lec -2 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy92b2ljZSBsZWMtMiB3aXRoIGFubm90YXRpb25zLnBkZg=="
+        },
+        {
+          "title": "Class 72 || English || Voice lec -2 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy92b2ljZSBsZWMtMiB3aXRob3V0IGFubm90YXRpb25zLnBkZg=="
+        },
+        {
+          "title": "Class 73 || English || Voice lec -3 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy92b2ljZSBsZWMtMyB3aXRoIGFubm90YXRpb25zLnBkZg=="
+        },
+        {
+          "title": "Class 73 || English || Voice lec -3 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy92b2ljZSBsZWMtMyB3aXRob3V0IGFubm90YXRpb25zLnBkZg=="
+        },
+        {
+          "title": "Class 74 || English || Voice practice part- 1|| Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BQ1RJVkUgQU5EIFBBU1NJVkUgVk9JQ0UgUFJBQ1RJQ0UgU0hFRVQucGRm"
+        },
+        {
+          "title": "Class 74 || English || Voice practice part- 1|| Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9BQ1RJVkUgUEFTU0lWRSBDR0wgUFJFIE9SIENHTCBBTkQgQ1BPIE1BSU5TIDIwMjQucGRm"
+        },
+        {
+          "title": "Class 75 || English || Voice Practice set 02 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0OTYxNjczMzU3LUFDVElWRV9BTkRfUEFTU0lWRV9WT0lDRV9QUkFDVElDRV9TSEVFVC0yLnBkZg=="
+        },
+        {
+          "title": "Class 75 || English || Voice Practice set 02 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Wb2ljZSBQcmFjdGljZSBzbGlkZS5wZGY="
+        },
+        {
+          "title": "Class 76 || English || Voice Practice set 03 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Wb2ljZSBwcmFjdGljZSBzaGVldC5wZGY="
+        },
+        {
+          "title": "Class 76 || English || Voice Practice set 03 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9WT0lDRSBQUkFDVElDRSBTTElERVMucGRm"
+        }
+      ]
+    },
+    "Narration": {
+      "VIDEO": [
+        {
+          "title": "Class 77 || English || Narration Lecture 01 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTg0NzdhYWZkZDIxYThhMmQxN2QzZjQvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class 78 || English || Narration Lecture 02 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTg1YzQwMTBkZjRmZmQyYjlhZmIwMzUvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class 79 || English || Narration Lecture 03 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTg5YWFkNzViNjFiNWZlMDAwOTNhOTYvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class 80 || English || Narration Practice part -1 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OThiNzNlZmEwMDM2NzlmYjhhZGE0NjYvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class 81 || English || Narration Practice part-2 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk4YzcyMjBhMDAzNjc5ZmI4YzBmNmRhL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class 82 || English || Narration Practice part-3 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk4ZWM4NDY4ZjdmNDQ3ZDU2MzMwYmE5L2hscy9tYXN0ZXIubTN1OA=="
+        }
+      ],
+      "PDF": [
+        {
+          "title": "Class 77 || English || Narration Lecture 01 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9OYXJyYXRpb24gbGVjLTEgd2l0aCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class 77 || English || Narration Lecture 01 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9OYXJyYXRpb24gbGVjLTEgd2l0aG91dCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class 78 || English || Narration Lecture 02 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9OYXJyYXRpb24gbGVjLTIgd2l0aCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class 78 || English || Narration Lecture 02 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9OYXJyYXRpb24gbGVjLTIgd2l0aG91dCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class 79 || English || Narration Lecture 03 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9OYXJyYXRpb24gbGVjLTMgd2l0aG91dCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class 79 || English || Narration Lecture 03 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9OYXJyYXRpb24gbGVjLTMgd2l0aCBhbm5vdGF0aW9ucy5wZGY="
+        },
+        {
+          "title": "Class 80 || English || Narration Practice part -1 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9uYXJyYXRpb25zIGxlYy00IHNsaWRlcy5wZGY="
+        },
+        {
+          "title": "Class 80 || English || Narration Practice part -1 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0OTYxNTMxMjgzLU5BUlJBVElPTl9QUkFDVElDRV9TSEVFVC0xX0NPTkNJU0UucGRm"
+        },
+        {
+          "title": "Class 81 || English || Narration Practice part-2 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9uYXJyYXRpb24gbGVjIC0gNSBzbGlkZXMucGRm"
+        },
+        {
+          "title": "Class 81 || English || Narration Practice part-2 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9uYXJyYXRpb24gcHJhY3RpY2Ugc2hlZXQucGRm"
+        },
+        {
+          "title": "Class 82 || English || Narration Practice part-3 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9OYXJyYXRpb24gcHJhY3RpY2Ugc2xpZGVzLnBkZg=="
+        },
+        {
+          "title": "Class 82 || English || Narration Practice part-3 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9uYXJyYXRpb24gcHJhY3RpY2Ugc2hlZXQgZmluYWwucGRm"
+        }
+      ]
+    },
+    "Parts of Speech, Clauses & Sentence Types": {
+      "VIDEO": [
+        {
+          "title": "Class 83 || English || Identification of parts of speech || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5MDA0Mzg0NjZlODM2MWE0ZjZhZmI5L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class 84 || English || Types of clauses || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5MDIyZGY0NjZlODM2MWE0Zjk4OTJiL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class 85 || English || Figure of speech || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5MDIyZjk0NjZlODM2MWE0ZjlhOTk1L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class 86 || English || Type of sentences || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5MDUzN2Q0NjZlODM2MWE0ZmM4NzU1L2hscy9tYXN0ZXIubTN1OA=="
+        }
+      ],
+      "PDF": [
+        {
+          "title": "Class 83 || English || Identification of parts of speech || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QQVJUUyBPRiBTUEVFQ0ggU0xJREVTLnBkZg=="
+        },
+        {
+          "title": "Class 83 || English || Identification of parts of speech || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QQVJUUyBPRiBTUEVFQ0ggU0hFRVQucGRm"
+        },
+        {
+          "title": "Class 84 || English || Types of clauses || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9UeXBlcyBvZiBjbGF1c2VzIHByYWN0aWNlIHNoZWV0LnBkZg=="
+        },
+        {
+          "title": "Class 84 || English || Types of clauses || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9UeXBlcyBvZiBjbGF1c2VzIHByYWN0aWNlIHNsaWRlcy5wZGY="
+        },
+        {
+          "title": "Class 85 || English || Figure of speech || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9GaWd1cmUgb2Ygc3BlZWNoIHNsaWRlcy5wZGY="
+        },
+        {
+          "title": "Class 85 || English || Figure of speech || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9GaWd1cmUgb2Ygc3BlZWNoIGNvbmNpc2UgcGRmLnBkZg=="
+        },
+        {
+          "title": "Class 86 || English || Type of sentences || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9UeXBlcyBvZiBzZW50ZW5jZXMgY29uY2lzZSBwZGYucGRm"
+        },
+        {
+          "title": "Class 86 || English || Type of sentences || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9UeXBlcyBvZiBzZW50ZW5jZXMgc2xpZGVzLnBkZg=="
+        }
+      ]
+    },
+    "Transformation of Sentences": {
+      "VIDEO": [
+        {
+          "title": "Class 87 || English || Transformation 01 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5MjA1OWZlMjNmMWRjMGU1MmMxZjczL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class 88 || English || Transformation 02 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTkzNDkwNGUyM2YxZGMwZTUzYzdiZGYvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class 89 || English || Transformation 03 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NTg5MDAzOTk3NTZkNDkyNGFjYWU1L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class 91 || English || Transformation 05 || Aman sir.",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlmOTdjNTBiOTI3YzFhODRhZjkwZTlmL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class - 90 | transformation lec-4| aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlmOTdjMTFiOTI3YzFhODRhZjhhN2UxL2hscy9tYXN0ZXIubTN1OA=="
+        }
+      ],
+      "PDF": [
+        {
+          "title": "Class 87 || English || Transformation 01 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9UcmFuc2Zvcm1hdGlvbi0xIGNvbmNpc2UgcGRmLnBkZg=="
+        },
+        {
+          "title": "Class 87 || English || Transformation 01 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9UcmFuc2Zvcm1hdGlvbi0xIHNsaWRlcy5wZGY="
+        },
+        {
+          "title": "Class 88 || English || Transformation 02 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9UUkFOU0ZPUk1BVElPTi0wMiAucGRm"
+        },
+        {
+          "title": "Class 88 || English || Transformation 02 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9UUkFOU0ZPUk1BVElPTi0yLnBkZg=="
+        },
+        {
+          "title": "Class 89 || English || Transformation 03 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc3OTE2NDYzMzg3LVRSQU5TRk9STUFUSU9OX0NPTkNJU0VfLTMucGRm"
+        },
+        {
+          "title": "Class 89 || English || Transformation 03 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc3OTE2NTAwMTA2LVRSQU5TRk9STUFUSU9OX1NMSURFXy0zLnBkZg=="
+        },
+        {
+          "title": "Class 91 || English || Transformation 05 || Aman sir.",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9UUkFOU0ZPUk1BVElPTiBDT05DSVNFIC01LnBkZg=="
+        },
+        {
+          "title": "Class 91 || English || Transformation 05 || Aman sir.",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9UUkFOU0ZPUk1BVElPTi01IFNMSURFUy5wZGY="
+        },
+        {
+          "title": "Class - 90 | transformation lec-4| aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc3OTE2NTU4NjEwLVRSQU5TRk9STUFUSU9OX0NPTkNJU0VfLTQucGRm"
+        },
+        {
+          "title": "Class - 90 | transformation lec-4| aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc3OTE2NTMxNzA2LVRSQU5TRk9STUFUSU9OLTRfc2xpZGVzX25ldy5wZGY="
+        }
+      ]
+    },
+    "Para Jumbles (PJ)": {
+      "VIDEO": [
+        {
+          "title": "Class 01 || English || Para jumbles lec -1 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTljMjMzZDM5OTc1NmQ0OTI4NzU0YzYvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class 02 || English || Para jumbles lec -2 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTllYmI4MGEyYjFhZTA0MzMwY2NkYjMvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class 03 || English || Para jumbles lec -3 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OWE4ZTM5NmEyYjFhZTA0MzMzY2VhOWYvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class 04 || English || Para jumbles lec -4 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OWFiMWI4M2EyYjFhZTA0MzM0ZDYxOTcvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class 05 || English || Para jumbles lec -5 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OWFkYzk1N2EyYjFhZTA0MzM2Zjc1Y2IvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class 06 || English || Para jumbles lec -6 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OWFmNmI4MWEyYjFhZTA0MzNhODE3ZWMvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class 07 || English || Para jumbles lec -7 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OWIzMDdiMDlkMTQ0NjZjZDBjMGM1NDEvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class 08 || English || Para jumbles lec -8 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OWI0YTlmMzlkMTQ0NjZjZDBkYjY1MmQvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        }
+      ],
+      "PDF": [
+        {
+          "title": "Class 01 || English || Para jumbles lec -1 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QQVJBSlVNQkxFIExFQ1RVUkUgIDAxLnBkZg=="
+        },
+        {
+          "title": "Class 01 || English || Para jumbles lec -1 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QQVJBIEpVTUJMRVMgMDEgU2xpZGVzLnBkZg=="
+        },
+        {
+          "title": "Class 02 || English || Para jumbles lec -2 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QQVJBIEpVTUJMRVMgIExFQ1RVUkUg4oCTIDAyLnBkZg=="
+        },
+        {
+          "title": "Class 02 || English || Para jumbles lec -2 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QQVJBIEpVTUJMRVMgLTIgc2xpZGVzLnBkZg=="
+        },
+        {
+          "title": "Class 03 || English || Para jumbles lec -3 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QQVJBIEpVTUJMRVMgTEVDVFVSRSAtMDMucGRm"
+        },
+        {
+          "title": "Class 03 || English || Para jumbles lec -3 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QQVJBIEpVTUJMRVMgLTMgc2xpZGVzLnBkZg=="
+        },
+        {
+          "title": "Class 04 || English || Para jumbles lec -4 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QQVJBIEpVTUJMRVMgLTQgc2xpZGVzLnBkZg=="
+        },
+        {
+          "title": "Class 04 || English || Para jumbles lec -4 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QQVJBIEpVTUJMRVMgQ0xBU1MgLSAwNC5wZGY="
+        },
+        {
+          "title": "Class 05 || English || Para jumbles lec -5 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QQVJBIEpVTUJMRVMgTEVDVFVSRSAtNS5wZGY="
+        },
+        {
+          "title": "Class 05 || English || Para jumbles lec -5 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QQVJBIEpVTUJMRVMgQ0dMIDIwMjIgUEFSVC0yLnBkZg=="
+        },
+        {
+          "title": "Class 06 || English || Para jumbles lec -6 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QQVJBIEpVTUJMRVMgTEVDVFVSRSAtNi5wZGY="
+        },
+        {
+          "title": "Class 06 || English || Para jumbles lec -6 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QQVJBSlVNQkxFLSA2IHNsaWRlcy5wZGY="
+        },
+        {
+          "title": "Class 07 || English || Para jumbles lec -7 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QQVJBIEpVTUJMRVMtNyBzbGlkZXMucGRm"
+        },
+        {
+          "title": "Class 07 || English || Para jumbles lec -7 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QQVJBIEpVTUJMRVMgTEVDVFVSRSAtNy5wZGY="
+        },
+        {
+          "title": "Class 08 || English || Para jumbles lec -8 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QQVJBIEpVTUJMRVMgLTggc2xpZGVzLnBkZg=="
+        },
+        {
+          "title": "Class 08 || English || Para jumbles lec -8 || Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QQVJBIEpVTUJMRVMgTEVDVFVSRSAtOC5wZGY="
+        }
+      ]
+    },
+    "Cloze Test": {
+      "VIDEO": [
+        {
+          "title": "Class 09 | English | Cloze Test Lecture 1 | Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OWI3NWU4NTlkMTQ0NjZjZDBlNzE2MWYvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class 10 | English | Cloze Test Lecture 2 | Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OWI4YWE3ZWRiZjRmYTI3Y2Y3NzUzNmYvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class 11 | English | Cloze Test Lecture 3 | Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OWI5MWI5Y2QzYzYxYTMxYjcyOWZiYzMvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class 12 | English | Cloze Test Lecture 4 | Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OWJiYzVjNDAyYjA3Y2JjMzJmNjFmYjUvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class 13 | English | Cloze Test Lecture 5 | Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OWJkZTJlYTcxM2M4ZTc2M2Q1YmY1MjEvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class 14 | English | Cloze Test Lecture 6 | Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OWMxMWJlMDk1MTM5MmFkYjhhOTI2ODkvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class 15 | English | Cloze Test Lecture 7 | Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OWMzYWM0MDIwYjY2NTY2ODNmYjlhYmUvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class 16 | English | Cloze Test Lecture 8 | Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OWM1ZDBhZTQ5ZGRjMjc2NzllMjEyMzcvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        }
+      ],
+      "PDF": [
+        {
+          "title": "Class 09 | English | Cloze Test Lecture 1 | Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTE9aRSBURVNUIC0gMSBjb25jaXNlLnBkZg=="
+        },
+        {
+          "title": "Class 09 | English | Cloze Test Lecture 1 | Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTE9aRSBURVNULTEgc2xpZGVzLnBkZg=="
+        },
+        {
+          "title": "Class 10 | English | Cloze Test Lecture 2 | Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTE9aRSBURVNUIC0yIHNsaWRlcy5wZGY="
+        },
+        {
+          "title": "Class 10 | English | Cloze Test Lecture 2 | Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTE9aRSBURVNUIExFQ1RVUkUgLSAwMi5wZGY="
+        },
+        {
+          "title": "Class 11 | English | Cloze Test Lecture 3 | Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTE9aRSBURVNUIC0zIHNsaWRlcy5wZGY="
+        },
+        {
+          "title": "Class 11 | English | Cloze Test Lecture 3 | Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTE9aRSBURVNUIExFQ1RVUkUgLSAwMy5wZGY="
+        },
+        {
+          "title": "Class 12 | English | Cloze Test Lecture 4 | Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTE9aRSBURVNUIExFQ1RVUkUgLSAwNC5wZGY="
+        },
+        {
+          "title": "Class 12 | English | Cloze Test Lecture 4 | Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTE9aRSBURVNUIC00IFNMSURFUy5wZGY="
+        },
+        {
+          "title": "Class 13 | English | Cloze Test Lecture 5 | Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTE9aRSBURVNUIC01IFNMSURFUy5wZGY="
+        },
+        {
+          "title": "Class 13 | English | Cloze Test Lecture 5 | Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTE9aRSBURVNUIExFQ1RVUkUgLSAwNS5wZGY="
+        },
+        {
+          "title": "Class 14 | English | Cloze Test Lecture 6 | Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTE9aRSBURVNUIC02IFNMSURFUy5wZGY="
+        },
+        {
+          "title": "Class 14 | English | Cloze Test Lecture 6 | Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTE9aRSBURVNUIExFQ1RVUkUgLSAwNi5wZGY="
+        },
+        {
+          "title": "Class 15 | English | Cloze Test Lecture 7 | Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTE9aRSBURVNUIC03IFNMSURFUy5wZGY="
+        },
+        {
+          "title": "Class 15 | English | Cloze Test Lecture 7 | Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTE9aRSBURVNUIExFQ1RVUkUgLSAwNy5wZGY="
+        },
+        {
+          "title": "Class 16 | English | Cloze Test Lecture 8 | Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTE9aRSBURVNUIC04IFNMSURFUy5wZGY="
+        },
+        {
+          "title": "Class 16 | English | Cloze Test Lecture 8 | Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTE9aRSBURVNUIExFQ1RVUkUgLSAwOC5wZGY="
+        }
+      ]
+    },
+    "Reading Comprehension (RC)": {
+      "VIDEO": [
+        {
+          "title": "Class 17 | Reading comprehension  lec -1 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OWM3Mzc1NDM2YzdjZjdmNmM5NTJjYjkvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class 18 | Reading comprehension  lec -2 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OWM5NmIxNTY2OTIzNjM4ZmNkYjIyYjQvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class 19 | Reading comprehension lec -3 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OWNiMWM4MWM3ZjNiN2UzZmI3MDY1ZWUvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class 20 | Reading comprehension lec -4 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk0YTY3ZDJiMzhkYjg2NzRiZWYyMDk5L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class 21 | Reading comprehension lec -5 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk0YTY4MjNiMzhkYjg2NzRiZjM0ZWUxL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class 22 | Reading comprehension lec -6 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk0YTY4ODhiMzhkYjg2NzRiZjgzOTJiL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class 23 | Reading comprehension lec -7 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk0YTY3YTRiMzhkYjg2NzRiZWNkNzhhL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class 24 | Reading comprehension lec -8 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjljYjlhNzVjN2YzYjdlM2ZiN2ZmNDI1L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class -01 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjhlZTY1ZTcwMDA2YTVhMWZjNWIxNGRkL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class -02 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjhmMTA4ZTdiN2VkZDQyZmFiOTYyYjgwL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class -03 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjhmMzMxMzgzY2IzODVjYWZjOGU4M2E2L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class -04 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OGZlNDI0ZWJlZDY4YzUwZGQ1YjM5ZWQvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -05 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjkxMDdlNDg1MmIxY2JiMTY1OTc4MzgyL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class -06 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTAzNzFjYzUwODUzODc3MzAwYTY4YmIvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -07 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjkwYTFmZTQ2YWVjYTI0ZTkzNDM0NzlmL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class -08 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjkxMWQyYWI5MzJjMGRlYjcwNjk2NTgzL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class -09 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjkxMzM5ZDE5MzJjMGRlYjcwYjMyYWZmL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class -10 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTE3NDgwMzkzMmMwZGViNzBjNTdiY2YvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -11 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk0YTY0YWRiMzhkYjg2NzRiYzlkYjViL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class -12 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk0YTY2ZjZiMzhkYjg2NzRiZTRjOTM0L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class -13 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk0YTY3MTZiMzhkYjg2NzRiZTY1NTllL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class -14 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk0YTY3M2RiMzhkYjg2NzRiZTgzMzAyL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class -15 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk0YTY3NjZiMzhkYjg2NzRiZWEwMzY1L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class -16 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk0YTY3ODZiMzhkYjg2NzRiZWI3NDFlL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class -17 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk0YTY3YTRiMzhkYjg2NzRiZWNkNzhhL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class -18 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk0YTY3ZDJiMzhkYjg2NzRiZWYyMDk5L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class -19 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk0YTY4MjNiMzhkYjg2NzRiZjM0ZWUxL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class -20 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk0YTY4ODhiMzhkYjg2NzRiZjgzOTJiL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class -21 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTIwNGM4NGRkMjU4ZmQzMjNiNTg2YjEvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -22 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTI0MTk1MmRkMjU4ZmQzMjM0ZWJhNTkvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -23 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTI2MDc0NWRkMjU4ZmQzMjMwMmI5MTkvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class -24 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk0MjNmMzE2Mzg1NTE3YWZhNGFjODE4L2hscy9tYXN0ZXIubTN1OA=="
+        }
+      ],
+      "PDF": [
+        {
+          "title": "Class 17 | Reading comprehension  lec -1 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QQVNTQUdFIExFQ1RVUkUgLTAxIFNMSURFUy5wZGY="
+        },
+        {
+          "title": "Class 17 | Reading comprehension  lec -1 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QQVNTQUdFIFRFU1QgLTAxIENPTkNJU0UucGRm"
+        },
+        {
+          "title": "Class 18 | Reading comprehension  lec -2 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QQVNTQUdFIExFQ1RVUkUgLTAyIFNMSURFUy5wZGY="
+        },
+        {
+          "title": "Class 18 | Reading comprehension  lec -2 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QQVNTQUdFIFRFU1QgLTAyIENPTkNJU0UucGRm"
+        },
+        {
+          "title": "Class 18 | Reading comprehension  lec -2 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Ub25lLW9mLXBhc3NhZ2UucGRm"
+        },
+        {
+          "title": "Class 19 | Reading comprehension lec -3 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMZWMgLTAzIFNMSURFUy5wZGY="
+        },
+        {
+          "title": "Class 19 | Reading comprehension lec -3 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9QQVNTQUdFIFRFU1QgLTAzIENPTkNJU0UucGRm"
+        },
+        {
+          "title": "Class 20 | Reading comprehension lec -4 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SZWFkaW5nIGNvbXByZWhlbnNpb24gbGVjIC0gNC5wZGY="
+        },
+        {
+          "title": "Class 21 | Reading comprehension lec -5 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SZWFkaW5nIGNvbXByZWhlbnNpb24gbGVjIC0gNS5wZGY="
+        },
+        {
+          "title": "Class 22 | Reading comprehension lec -6 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SZWFkaW5nIGNvbXByZWhlbnNpb24gbGVjIC0gNi5wZGY="
+        },
+        {
+          "title": "Class 23 | Reading comprehension lec -7 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SZWFkaW5nIGNvbXByZWhlbnNpb24gbGVjIC0gNy5wZGY="
+        },
+        {
+          "title": "Class 24 | Reading comprehension lec -8 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9UeXBlIG9mIFBhc3NhZ2VzIC5wZGY="
+        },
+        {
+          "title": "Class -01 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMSBTTElERVMucGRm"
+        },
+        {
+          "title": "Class -01 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMSBDT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Class -02 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMiBTTElERVMucGRm"
+        },
+        {
+          "title": "Class -02 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMiBDT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Class -03 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMyBTTElERVMucGRm"
+        },
+        {
+          "title": "Class -03 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMyBDT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Class -04 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtNCBDT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Class -04 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtNCBTTElERVMucGRm"
+        },
+        {
+          "title": "Class -05 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtNSBDT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Class -05 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtNSBTTElERVMucGRm"
+        },
+        {
+          "title": "Class -06 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtNiBTTElERVMucGRm"
+        },
+        {
+          "title": "Class -06 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtNiBDT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Class -07 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtNyBDT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Class -07 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtNyBTTElERVMucGRm"
+        },
+        {
+          "title": "Class -08 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtOCBDT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Class -08 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtOCBTTElERVMucGRm"
+        },
+        {
+          "title": "Class -09 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtOSBTTElERVMucGRm"
+        },
+        {
+          "title": "Class -09 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtOSBDT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Class -10 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMTAgU0xJREVTLnBkZg=="
+        },
+        {
+          "title": "Class -10 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMTAgQ09OQ0lTRS5wZGY="
+        },
+        {
+          "title": "Class -11 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMTEgQ09OQ0lTRS5wZGY="
+        },
+        {
+          "title": "Class -11 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMTEgU0xJREVTLnBkZg=="
+        },
+        {
+          "title": "Class -12 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMTIgU0xJREVTLnBkZg=="
+        },
+        {
+          "title": "Class -12 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMTIgQ09OQ0lTRS5wZGY="
+        },
+        {
+          "title": "Class -13 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMTMgQ09OQ0lTRS5wZGY="
+        },
+        {
+          "title": "Class -13 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMTMgU0xJREVTLnBkZg=="
+        },
+        {
+          "title": "Class -14 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMTQgQ09OQ0lTRS5wZGY="
+        },
+        {
+          "title": "Class -14 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMTQgU0xJREVTLnBkZg=="
+        },
+        {
+          "title": "Class -15 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMTUgQ09OQ0lTRS5wZGY="
+        },
+        {
+          "title": "Class -15 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMTUgU0xJREVTLnBkZg=="
+        },
+        {
+          "title": "Class -16 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMTYgU0xJREVTLnBkZg=="
+        },
+        {
+          "title": "Class -16 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMTYgQ09OQ0lTRS5wZGY="
+        },
+        {
+          "title": "Class -17 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMTcgQ09OQ0lTRS5wZGY="
+        },
+        {
+          "title": "Class -17 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMTcgU0xJREVTLnBkZg=="
+        },
+        {
+          "title": "Class -18 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMTggU0xJREVTLnBkZg=="
+        },
+        {
+          "title": "Class -18 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMTggQ09OQ0lTRS5wZGY="
+        },
+        {
+          "title": "Class -19 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMTkgU0xJREVTLnBkZg=="
+        },
+        {
+          "title": "Class -19 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMTkgQ09OQ0lTRS5wZGY="
+        },
+        {
+          "title": "Class -20 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMjAgU0xJREVTLnBkZg=="
+        },
+        {
+          "title": "Class -20 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMjAgQ09OQ0lTRS5wZGY="
+        },
+        {
+          "title": "Class -21 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMjEgQ09OQ0lTRS5wZGY="
+        },
+        {
+          "title": "Class -21 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMjEgU0xJREVTLnBkZg=="
+        },
+        {
+          "title": "Class -22 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMjIgQ09OQ0lTRS5wZGY="
+        },
+        {
+          "title": "Class -22 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMjIgU0xJREVTLnBkZg=="
+        },
+        {
+          "title": "Class -23 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMjMgU0xJREVTLnBkZg=="
+        },
+        {
+          "title": "Class -23 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMjMgQ09OQ0lTRS5wZGY="
+        },
+        {
+          "title": "Class -24 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMjQgU0xJREVTLnBkZg=="
+        },
+        {
+          "title": "Class -24 | PQRS/CT/RC | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9SQyBMRUMtMjQgQ09OQ0lTRS5wZGY="
+        }
+      ]
+    },
+    "Idioms & Phrases": {
+      "VIDEO": [
+        {
+          "title": "Idioms . lec-01",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5MmZjNGYxMzhkNGEwOWZlMTBkYjI4L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Idioms . lec-02",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5MmZjNGYxMzhkNGEwOWZlMTBkYjI5L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Idioms . lec-03",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5MmZjNGYxMzhkNGEwOWZlMTBkYjJhL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Idioms . lec-04",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5MmZjNGYxMzhkNGEwOWZlMTBkYjJiL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Idioms . lec-05",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5MmZjNGYxMzhkNGEwOWZlMTBkYjJjL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Idioms . lec-06",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDExMjM2MDA5Zjg4YTVjMmIyZTU1L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Idioms . lec-07",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDExMjM2MDA5Zjg4YTVjMmIyZTU2L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Idioms . lec-08",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDExMjM2MDA5Zjg4YTVjMmIyZTU3L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Idioms . lec-09",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDExMjM2MDA5Zjg4YTVjMmIyZTU4L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Idioms . lec-10",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDExMjM2MDA5Zjg4YTVjMmIyZTU5L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Idioms . lec-11",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDExMjM2MDA5Zjg4YTVjMmIyZTVhL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Idioms . lec-12",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDExMjM2MDA5Zjg4YTVjMmIyZTViL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Idioms . lec-13",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDExMjM2MDA5Zjg4YTVjMmIyZTVjL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Idioms . lec-14",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDExMjM2MDA5Zjg4YTVjMmIyZTVlL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Idioms . lec-15",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDExMjM2MDA5Zjg4YTVjMmIyZTVkL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class -2 | idioms 2025 part 1 | by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NmZmMjMzOTk3NTZkNDkyNWIxYzZkL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class -03 | idioms 2025 | by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjllOTZmNzYyMmNjNmY0ZDVmYmMwMGY3L2hscy9tYXN0ZXIubTN1OA=="
+        }
+      ],
+      "PDF": [
+        {
+          "title": "Idioms . lec-01",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU2NjQzMzA1LUlESU9NU19MRUNUVVJFXy0wMV9DT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Idioms . lec-01",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0OTAxOTM2NDk1LUlESU9NX0xFQy0xX1NMSURFLnBkZg=="
+        },
+        {
+          "title": "Idioms . lec-02",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0OTAxNjkzNjMxLUlESU9NX0xFQy0yX1NMSURFLnBkZg=="
+        },
+        {
+          "title": "Idioms . lec-02",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU2NjgzODU0LUlESU9NU19MRUNUVVJFXy0wMl9DT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Idioms . lec-03",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU2NzEwNTA1LUlESU9NU19MRUNUVVJFXy0wM19DT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Idioms . lec-03",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0OTAyMDkwNzg1LUlESU9NX0xFQy0zX1NMSURFLnBkZg=="
+        },
+        {
+          "title": "Idioms . lec-04",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU2NzM3ODI1LUlESU9NU19MRUNUVVJFXy0wNF9DT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Idioms . lec-04",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0OTAxNzgzMDUwLUlESU9NX0xFQy00X1NMSURFLnBkZg=="
+        },
+        {
+          "title": "Idioms . lec-05",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0OTAyMDY1MDg4LUlESU9NX0xFQy01X1NMSURFLnBkZg=="
+        },
+        {
+          "title": "Idioms . lec-05",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU2NzU5OTYxLUlESU9NU19MRUNUVVJFXy0wNV9DT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Idioms . lec-06",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0OTAyMzAxMjE1LUlESU9NX0xFQy02X1NMSURFLnBkZg=="
+        },
+        {
+          "title": "Idioms . lec-06",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU2Nzc5MTQwLUlESU9NU19MRUNUVVJFXy0wNl9DT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Idioms . lec-07",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU2ODM1MzQxLUlESU9NU19MRUNUVVJFXy0wN19DT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Idioms . lec-07",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0OTAyMTc1NTkzLUlESU9NX0xFQy03X1NMRElFLnBkZg=="
+        },
+        {
+          "title": "Idioms . lec-08",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0OTAxOTU5NTIzLUlESU9NX0xFQy04X1NMSURFLnBkZg=="
+        },
+        {
+          "title": "Idioms . lec-08",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU2ODYwMzY1LUlESU9NU19MRUNUVVJFXy0wOF9DT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Idioms . lec-09",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU2ODgwMTM2LUlESU9NU19MRUNUVVJFXy0wOV9DT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Idioms . lec-09",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0OTAyMTQ4MjM5LUlESU9NX0xFQy05X1NMSURFLnBkZg=="
+        },
+        {
+          "title": "Idioms . lec-10",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU2OTAwNzAzLUlESU9NU19MRUNUVVJFXy0xMF9DT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Idioms . lec-10",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0OTAxNzE0MDU1LUlESU9NX0xFQy0xMF9TTElERS5wZGY="
+        },
+        {
+          "title": "Idioms . lec-11",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0OTAyMDI3MTQ0LUlESU9NX0xFQy0xMV9TTElERS5wZGY="
+        },
+        {
+          "title": "Idioms . lec-11",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU2OTIxMzYxLUlESU9NU19MRUNUVVJFXy0xMV9DT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Idioms . lec-12",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0OTAxODA1NTUzLUlESU9NX0xFQy0xMl9TTElERS5wZGY="
+        },
+        {
+          "title": "Idioms . lec-12",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzYwODg2Mzg3OTE3LUxFQy0xMl9DT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Idioms . lec-13",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0OTAxOTc3NzI2LUlESU9NX0xFQy0xM19TTElERS5wZGY="
+        },
+        {
+          "title": "Idioms . lec-13",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU2OTk3MjE0LUlESU9NU19MRUNUVVJFXy0xM19DT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Idioms . lec-14",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0OTAxODY3MzkwLUlESU9NX0xFQy0xNF9TTElERS5wZGY="
+        },
+        {
+          "title": "Idioms . lec-14",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU3MDIwMjQ0LUlESU9NU19MRUNUVVJFXy0xNF9DT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Idioms . lec-15",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU3MDQxOTIwLUlESU9NU19MRUNUVVJFXy0xNV9DT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Idioms . lec-15",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0OTAxODk5NDYzLUlESU9NX0xFQy0xNV9TTElERS5wZGY="
+        },
+        {
+          "title": "Class -2 | idioms 2025 part 1 | by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9JRElPTVMgbWFpbnMgcGRmLnBkZg=="
+        },
+        {
+          "title": "Class -2 | idioms 2025 part 1 | by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9JRElPTVMgKDIwMjUgUEFSVCAtIDAxKS5wZGY="
+        },
+        {
+          "title": "Class -03 | idioms 2025 | by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9JRElPTVMgKDIwMjUgUEFSVCAtIDAyKS5wZGY="
+        },
+        {
+          "title": "Class -03 | idioms 2025 | by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9pZGlvbXMgMjAyNSBwYXJ0IDIucGRm"
+        }
+      ]
+    },
+    "Synonyms & Antonyms": {
+      "VIDEO": [
+        {
+          "title": "Anto_Syno.Lec-1",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDM5OWM2MDA5Zjg4YTVjMmIyZTc1L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Anto_Syno.Lec-2",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDM5OWM2MDA5Zjg4YTVjMmIyZTc2L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Anto_Syno.Lec-3",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDM5OWM2MDA5Zjg4YTVjMmIyZTc3L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Anto_Syno.Lec-4",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDM5OWM2MDA5Zjg4YTVjMmIyZTc4L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Anto_Syno.Lec-5",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDM5OWM2MDA5Zjg4YTVjMmIyZTc5L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Anto_Syno.Lec-6",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDM5OWM2MDA5Zjg4YTVjMmIyZTdhL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Anto_Syno.Lec-7",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDM5OWM2MDA5Zjg4YTVjMmIyZTdiL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Anto_Syno.Lec-8",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDM5OWM2MDA5Zjg4YTVjMmIyZTdjL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Anto_Syno.Lec-9",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDM5OWM2MDA5Zjg4YTVjMmIyZTdkL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Anto_Syno.Lec-10",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDM5OWM2MDA5Zjg4YTVjMmIyZTdlL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Anto_Syno.Lec-11",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDM5OWM2MDA5Zjg4YTVjMmIyZTdmL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Anto_Syno.Lec-12",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDM5OWM2MDA5Zjg4YTVjMmIyZTgwL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Anto_Syno.Lec-13",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDM5OWM2MDA5Zjg4YTVjMmIyZTgxL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Anto_Syno.Lec-14",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDM5OWM2MDA5Zjg4YTVjMmIyZTgyL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Anto_Syno.Lec-15",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDM5OWM2MDA5Zjg4YTVjMmIyZTgzL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Anto_Syno.Lec-16",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDM5OWM2MDA5Zjg4YTVjMmIyZTg0L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Anto_Syno.Lec-17",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDM5OWM2MDA5Zjg4YTVjMmIyZTg1L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Anto_Syno.Lec-18",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDM5OWM2MDA5Zjg4YTVjMmIyZTg2L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Anto_Syno_Lec_19",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDM5OWM2MDA5Zjg4YTVjMmIyZTg3L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Anto_Syno.Lec-20",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDM5OWM2MDA5Zjg4YTVjMmIyZTg4L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Anto_Syno.Lec-21",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDM5OWM2MDA5Zjg4YTVjMmIyZTg5L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Anto_Syno.Lec-22",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDM5OWM2MDA5Zjg4YTVjMmIyZThhL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Anto_Syno.Lec-23",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDM5OWM2MDA5Zjg4YTVjMmIyZThiL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Anto_Syno.Lec-24",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDM5OWM2MDA5Zjg4YTVjMmIyZThjL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Anto_Syno.Lec-25",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDM5OWM2MDA5Zjg4YTVjMmIyZThkL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Anto_Syno.Lec-26",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDM5OWM2MDA5Zjg4YTVjMmIyZThlL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class - 04 || Antonym &amp; Synonym Lec - 01 | by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNmEzYTIyNWZiOTI3YzFhODRhZTQzOTVkL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class - 05 || Antonym &amp; Synonym Lec - 02 | by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNmEzYTIyOGJiOTI3YzFhODRhZTRhZTU5L2hscy9tYXN0ZXIubTN1OA=="
+        }
+      ],
+      "PDF": [
+        {
+          "title": "Anto_Syno.Lec-1",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEwMzQzNTM4LUFOVF9TWU5fTEVDLTFfU0xJREUucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-1",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEyNjkyOTI5LVNZTl9BTlRfTEVDVFVSRV/DosKAwpNfMDEucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-2",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEyNzI2ODY0LVNZTl9BTlRfTEVDVFVSRV/DosKAwpNfMDIucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-2",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEwMzcyMzcwLUFOVF9TWU5fTEVDLTJfU0xJREUucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-3",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEyNzkyMzM5LVNZTl9BTlRfTEVDVFVSRV/DosKAwpNfMDMucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-3",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEwNDM2Njk0LUFOVF9TWU5fTEVDLTNfU0xJREUucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-4",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEyODEzMTU4LVNZTl9BTlRfTEVDVFVSRV/DosKAwpNfMDQucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-4",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEwNDYzMzMyLUFOVF9TWU5fTEVDLTRfU0xJREUucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-5",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEwNjY5OTQ0LUFOVF9TWU5fTEVDLTVfU0xJREUucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-5",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEyODM0ODgyLVNZTl9BTlRfTEVDVFVSRV/DosKAwpNfMDUucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-6",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEyODU4NTIxLVNZTl9BTlRfTEVDVFVSRV/DosKAwpNfMDYucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-6",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEwNzAwMTIzLUFOVF9TWU5fTEVDLTZfU0xJREUucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-7",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEwNzQ1NzM5LUFOVF9TWU5fTEVDLTdfU0xJREUucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-7",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEyODk4MzI5LVNZTl9BTlRfTEVDVFVSRV/DosKAwpNfMDcucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-8",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEyOTE4OTQ4LVNZTl9BTlRfTEVDVFVSRV/DosKAwpNfMDgucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-8",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEwNzkzMzM2LUFOVF9TWU5fTEVDLThfU0xJREUucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-9",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEyOTQyNTU3LVNZTl9BTlRfTEVDVFVSRV/DosKAwpNfMDkucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-9",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEwODYyMDA4LUFOVF9TWU5fTEVDLTlfU0xJREUucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-10",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEyOTY3NzMyLVNZTl9BTlRfTEVDVFVSRV/DosKAwpNfMTAucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-10",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEwODkxNTkwLUFOVF9TWU5fTEVDLTEwX1NMSURFLnBkZg=="
+        },
+        {
+          "title": "Anto_Syno.Lec-11",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDExMDg5NzY2LUFOVF9TWU5fTEVDLTExX1NMSURFLnBkZg=="
+        },
+        {
+          "title": "Anto_Syno.Lec-11",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEyOTk4MDM3LVNZTl9BTlRfTEVDVFVSRV/DosKAwpNfMTEucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-12",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEzMDE3MDk2LVNZTl9BTlRfTEVDVFVSRV/DosKAwpNfMTIucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-12",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDExMTIyNzc1LUFOVF9TWU5fTEVDLTEyX1NMSURFLnBkZg=="
+        },
+        {
+          "title": "Anto_Syno.Lec-13",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDExMjQxMDExLUFOVF9TWU5fTEVDLTEzX1NMSURFLnBkZg=="
+        },
+        {
+          "title": "Anto_Syno.Lec-13",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEzMDMzNTAyLVNZTl9BTlRfTEVDVFVSRV/DosKAwpNfMTMucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-14",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEzMTAxNTgxLVNZTl9BTlRfTEVDVFVSRV/DosKAwpNfMTQucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-14",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDExNzU0NTg2LUFOVF9TWU5fTEVDLTE0X1NMSURFLnBkZg=="
+        },
+        {
+          "title": "Anto_Syno.Lec-15",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEzMTE5NjYzLVNZTl9BTlRfTEVDVFVSRV/DosKAwpNfMTUucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-15",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDExNzgyNjg0LUFOVF9TWU5fTEVDLTE1X1NMSURFLnBkZg=="
+        },
+        {
+          "title": "Anto_Syno.Lec-16",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEzMTM3MDE5LVNZTl9BTlRfTEVDVFVSRV/DosKAwpNfMTYucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-16",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDExODEwNTUwLUFOVF9TWU5fTEVDLTE2X1NMSURFLnBkZg=="
+        },
+        {
+          "title": "Anto_Syno.Lec-17",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEzMTU2Mzk3LVNZTl9BTlRfTEVDVFVSRV/DosKAwpNfMTcucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-17",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDExODMyODI3LUFOVF9TWU5fTEVDLTE3X1NMSURFLnBkZg=="
+        },
+        {
+          "title": "Anto_Syno.Lec-18",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEzMTczNDYxLVNZTl9BTlRfTEVDVFVSRV/DosKAwpNfMTgucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-18",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDExODU4Njg1LUFOVF9TWU5fTEVDLTE4X1NMSURFLnBkZg=="
+        },
+        {
+          "title": "Anto_Syno_Lec_19",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDExODc5MjAyLUFOVF9TWU5fTEVDLTE5X1NMSURFLnBkZg=="
+        },
+        {
+          "title": "Anto_Syno_Lec_19",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEzMTkyOTc3LVNZTl9BTlRfTEVDVFVSRV/DosKAwpNfMTkucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-20",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDExODk5NDY1LUFOVF9TWU5fTEVDLTIwX1NMSURFLnBkZg=="
+        },
+        {
+          "title": "Anto_Syno.Lec-20",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEzMjExOTgzLVNZTl9BTlRfTEVDVFVSRV/DosKAwpNfMjAucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-21",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEyMjg4NjkyLUFOVF9TWU5fTEVDLTIxX1NMSURFLnBkZg=="
+        },
+        {
+          "title": "Anto_Syno.Lec-21",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEzMjMzNDA0LVNZTl9BTlRfTEVDVFVSRV/DosKAwpNfMjEucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-22",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEyMzMxNjM4LUFOVF9TWU5fTEVDLTIzX1NMSURFLnBkZg=="
+        },
+        {
+          "title": "Anto_Syno.Lec-22",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEzMjczMjIzLVNZTl9BTlRfTEVDVFVSRV/DosKAwpNfMjMucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-23",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEzMjUxOTY5LVNZTl9BTlRfTEVDVFVSRV/DosKAwpNfMjIucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-23",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEyMzA5MjY3LUFOVF9TWU5fTEVDLTIyX1NMSURFLnBkZg=="
+        },
+        {
+          "title": "Anto_Syno.Lec-24",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEzMjk0NTg4LVNZTl9BTlRfTEVDVFVSRV/DosKAwpNfMjQucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-24",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEyMzUyMjExLUFOVF9TWU5fTEVDLTI0X1NMSURFLnBkZg=="
+        },
+        {
+          "title": "Anto_Syno.Lec-25",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEyMzc3NTI5LUFOVF9TWU5fTEVDLTI1X1NMSURFLnBkZg=="
+        },
+        {
+          "title": "Anto_Syno.Lec-25",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEzMzExNTczLVNZTl9BTlRfTEVDVFVSRV/DosKAwpNfMjUucGRm"
+        },
+        {
+          "title": "Anto_Syno.Lec-26",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEyNDExNTcwLUFOVF9TWU5fTEVDLTI2X1NMSURFLnBkZg=="
+        },
+        {
+          "title": "Anto_Syno.Lec-26",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzcyMDEzMzI4MTIyLVNZTl9BTlRfTEVDVFVSRV/DosKAwpNfMjYucGRm"
+        },
+        {
+          "title": "Class - 04 || Antonym &amp; Synonym Lec - 01 | by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9zeW5vbnltIGFuZCBhbnRvbnltIGxlYyAwMDEgcGRmLnBkZg=="
+        },
+        {
+          "title": "Class - 04 || Antonym &amp; Synonym Lec - 01 | by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9zeW5veW0gYW5kIGFudG9ueW0gY2xhc3MgMDAxIGJ5IGFtYW4gc2lyLnBkZg=="
+        },
+        {
+          "title": "Class - 05 || Antonym &amp; Synonym Lec - 02 | by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9zeW5vbnltIGFuZCBhbnRvbnltIGxlYyAwMDIgcGRmLnBkZg=="
+        },
+        {
+          "title": "Class - 05 || Antonym &amp; Synonym Lec - 02 | by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9zeW5vbnltIGFuZCBhbnRvbnltIGNsYXNzIDAwMiBieSBhbWFuIHNpci5wZGY="
+        }
+      ]
+    },
+    "One Word Substitution (OWS)": {
+      "VIDEO": [
+        {
+          "title": "OWS Lec - 1",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjhmNGM1M2UzNWE1MzFlYzhkZjVjODEyL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "OWS Lec - 2",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjhmMDdmNDk1MTIzNmIyNzIzZTNkYmM5L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "OWS Lec - 3",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjhmMDdmNDk1MTIzNmIyNzIzZTNkYmM4L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "OWS Lec - 4",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjhmMDdmNDk1MTIzNmIyNzIzZTNkYmM3L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "OWS Lec - 5",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjhmMDdmNDk1MTIzNmIyNzIzZTNkYmM2L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "OWS Lec - 6",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjhmMDdmNDk1MTIzNmIyNzIzZTNkYmM1L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "OWS Lec - 7",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjhmMDdmNDk1MTIzNmIyNzIzZTNkYmM0L2hscy9tYXN0ZXIubTN1OA=="
+        }
+      ],
+      "PDF": [
+        {
+          "title": "OWS Lec - 1",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU2MDE5NDgwLU9XU19MRUNfLTA2X0NPTkNJU0UucGRm"
+        },
+        {
+          "title": "OWS Lec - 1",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU1OTg2NjUxLU9XU19MRUMtNl9TTElERS5wZGY="
+        },
+        {
+          "title": "OWS Lec - 2",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU2MDkzODQwLU9XU19MRUNfLTA3X0NPTkNJU0UucGRm"
+        },
+        {
+          "title": "OWS Lec - 2",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU2MDY2ODcyLU9XU19MRUMtN19TTElERS5wZGY="
+        },
+        {
+          "title": "OWS Lec - 3",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU2MTIwMzcyLU9XU19MRUMtOF9TTElERS5wZGY="
+        },
+        {
+          "title": "OWS Lec - 3",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU2MTYzODc1LU9XU19MRUNfLTA4X0NPTkNJU0UucGRm"
+        },
+        {
+          "title": "OWS Lec - 4",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU2MjM2NzY4LU9XU19MRUNfLTA5X0NPTkNJU0UucGRm"
+        },
+        {
+          "title": "OWS Lec - 4",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU2MjA0MDM2LU9XU19MRUMtOV9TTElERS5wZGY="
+        },
+        {
+          "title": "OWS Lec - 5",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU2MjkxNjI5LU9XU19MRUNfLTEwX0NPTkNJU0UucGRm"
+        },
+        {
+          "title": "OWS Lec - 5",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU2MjYzMjM0LU9XU19MRUMtMTBfU0xJREUucGRm"
+        },
+        {
+          "title": "OWS Lec - 6",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU2MzQ1ODUxLU9XU19MRUNfLTExX0NPTkNJU0UucGRm"
+        },
+        {
+          "title": "OWS Lec - 6",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU2MzE3NjQwLU9XU19MRUMtMTFfU0xJREUucGRm"
+        },
+        {
+          "title": "OWS Lec - 7",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU2MzgyMjU1LU9XU19MRUMtMTJfU0xJREUucGRm"
+        },
+        {
+          "title": "OWS Lec - 7",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU2NDA0Njc4LU9XU19MRUNfLTEyX0NPTkNJU0UucGRm"
+        }
+      ]
+    },
+    "Root Words": {
+      "VIDEO": [
+        {
+          "title": "Root_words.Lec-1",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDFlMDM2MDA5Zjg4YTVjMmIyZTZmL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Root_words.Lec-2",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDFlMDM2MDA5Zjg4YTVjMmIyZTcwL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Root_words.Lec-3",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDFlMDM2MDA5Zjg4YTVjMmIyZTcxL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Root_words.Lec-4",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDFlMDM2MDA5Zjg4YTVjMmIyZTcyL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Root_words.Lec-5",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDFlMDM2MDA5Zjg4YTVjMmIyZTczL2hscy9tYXN0ZXIubTN1OA=="
+        }
+      ],
+      "PDF": [
+        {
+          "title": "Root_words.Lec-1",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU1MzE3MDY1LVJPT1RfV09SRF9MRUMtMV9SV19TTElERS5wZGY="
+        },
+        {
+          "title": "Root_words.Lec-1",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU1MzM2OTE3LVJPT1RfV09SRF9MRUNUVVJFX8OiwoDCk18wMV9DT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Root_words.Lec-2",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU1MzkxMjY4LVJPT1RfV09SRF9MRUNUVVJFX8OiwoDCk18wMl9DT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Root_words.Lec-2",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU1MzcwOTg4LVJPT1RfV09SRF9MRUMtMl9SV19TTElERS5wZGY="
+        },
+        {
+          "title": "Root_words.Lec-3",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU1NDU2NDkxLVJPT1RfV09SRF9MRUNUVVJFX8OiwoDCk18wM19DT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Root_words.Lec-3",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU1NDMxNzgxLVJPT1RfV09SRF9MRUMtM19SV19TTElERS5wZGY="
+        },
+        {
+          "title": "Root_words.Lec-4",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU1NDk4MzU4LVJPT1RfV09SRF9MRUNUVVJFX8OiwoDCk18wNF9DT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Root_words.Lec-4",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU1NDgxMjcyLVJPT1RfV09SRF9MRUMtNF9SV19TTElERS5wZGY="
+        },
+        {
+          "title": "Root_words.Lec-5",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU1NTM1OTI0LVJPT1RfV09SRF9MRUNUVVJFX8OiwoDCk18wNV9DT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Root_words.Lec-5",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc0ODU1NTE4MTEwLVJPT1RfV09SRF9MRUMtNV9SV19TTElERS5wZGY="
+        },
+        {
+          "title": "Root_words.Lec-5",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9yb290IHdvcmQgc2hlZXQucGRm"
+        }
+      ]
+    },
+    "Phrasal Verbs": {
+      "VIDEO": [
+        {
+          "title": "Phrasal_verb.Lec-1",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDFhZjg2MDA5Zjg4YTVjMmIyZTY3L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Phrasal_verb.Lec-2",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDFhZjg2MDA5Zjg4YTVjMmIyZTY4L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Phrasal_verb.Lec-3",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NDFhZjg2MDA5Zjg4YTVjMmIyZTY5L2hscy9tYXN0ZXIubTN1OA=="
+        }
+      ],
+      "PDF": [
+        {
+          "title": "Phrasal_verb.Lec-1",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9MRUMtMSBDT05DSVNFIHBocmFzYWwgdmVyYnMucGRm"
+        },
+        {
+          "title": "Phrasal_verb.Lec-1",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9MRUMtMSBTTElERSBwaHJhc2FsIHZlcmJzLnBkZg=="
+        },
+        {
+          "title": "Phrasal_verb.Lec-2",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9MRUMtMyBTTElERSBwaHJhc2FsIHZlcmJzLnBkZg=="
+        },
+        {
+          "title": "Phrasal_verb.Lec-2",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9MRUMtMyBDT05DSVNFIHBocmFzYWwgdmVyYnMucGRm"
+        },
+        {
+          "title": "Phrasal_verb.Lec-3",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9MRUMtMiBTTElERSBwaHJhc2FsIHZlcmJzLnBkZg=="
+        },
+        {
+          "title": "Phrasal_verb.Lec-3",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9MRUMtMiBDT05DSVNFIHBocmFzYWwgdmVyYnMucGRm"
+        }
+      ]
+    },
+    "Homonyms": {
+      "VIDEO": [
+        {
+          "title": "Class -1 | homonyms CGL 2025 | by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk5NmZlZmMzOTk3NTZkNDkyNWFmOWNkL2hscy9tYXN0ZXIubTN1OA=="
+        }
+      ],
+      "PDF": [
+        {
+          "title": "Class -1 | homonyms CGL 2025 | by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9Ib21vbnltcyBzc2MgY2dsIDIwMjUucGRm"
+        }
+      ]
+    },
+    "Spelling Correction": {
+      "VIDEO": [
+        {
+          "title": "Spelling Correction | by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjliODFmOWRkYmY0ZmEyN2NmNzRkMGExL2hscy9tYXN0ZXIubTN1OA=="
+        }
+      ],
+      "PDF": [
+        {
+          "title": "Spelling Correction | by Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TUEVMTElORyBDT1JSRUNUSU9OICAgKEFMTCBQWVFzKS5wZGY="
+        }
+      ]
+    },
+    "Misc Grammar Practice": {
+      "VIDEO": [
+        {
+          "title": "Class 01 | by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlhYzA0MDFhMmIxYWUwNDMzNWRjY2E3L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class 02 | by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjkzOTA2YmI2Mzg1NTE3YWZhNjNmYjA5L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class 03 | by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTNhNGU1ZjYzODU1MTdhZmFlY2Q5NzQvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class 04 | by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjkzZmM4ZDE2Mzg1NTE3YWZhNzgxOGFmL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class 05 | by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlsaXZlLmhyYW5rZXIuY29tLzU2MS82OTNmZjkzNTYzODU1MTdhZmEwNzE0ZmQvcGxheWxpc3QtbXBsLXZvZC5tM3U4"
+        },
+        {
+          "title": "Class 06 | by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk0NTk2NmQzNDI4ZDI0MzZmMmJmZTI4L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class 07 | by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjk0M2U5NTU2Mzg1NTE3YWZhODRmMjEwL2hscy9tYXN0ZXIubTN1OA=="
+        }
+      ],
+      "PDF": [
+        {
+          "title": "Class 01 | by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9NSVNDIEdSQU1NQVIgUFJBQ0lUQ0UgLTEgU0xJREUucGRm"
+        },
+        {
+          "title": "Class 01 | by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9NSVNDIEdSQU1NQVIgUFJBQ1RJQ0UtMSBDT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Class 02 | by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9NSVNDIEdSQU1NQVIgUFJBQ0lUQ0UgLTIgU0xJREUucGRm"
+        },
+        {
+          "title": "Class 02 | by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9NSVNDIEdSQU1NQVIgUFJBQ1RJQ0UtMiBDT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Class 03 | by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9NSVNDIEdSQU1NQVIgUFJBQ0lUQ0UgLTMgU0xJREUucGRm"
+        },
+        {
+          "title": "Class 03 | by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9NSVNDIEdSQU1NQVIgUFJBQ1RJQ0UtMyBDT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Class 04 | by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9NSVNDIEdSQU1NQVIgUFJBQ1RJQ0UtNCBDT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Class 04 | by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9NSVNDIEdSQU1NQVIgUFJBQ0lUQ0UgLTQgU0xJREUucGRm"
+        },
+        {
+          "title": "Class 05 | by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9NSVNDIEdSQU1NQVIgUFJBQ1RJQ0UtNSBDT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Class 05 | by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9NSVNDIEdSQU1NQVIgUFJBQ0lUQ0UgLTUgU0xJREUucGRm"
+        },
+        {
+          "title": "Class 06 | by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9NSVNDIEdSQU1NQVIgUFJBQ0lUQ0UgLTYgU0xJREUucGRm"
+        },
+        {
+          "title": "Class 06 | by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9NSVNDIEdSQU1NQVIgUFJBQ1RJQ0UtNiBDT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Class 07 | by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9NSVNDIEdSQU1NQVIgUFJBQ0lUQ0UgLTcgU0xJREUucGRm"
+        },
+        {
+          "title": "Class 07 | by Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9NSVNDIEdSQU1NQVIgUFJBQ1RJQ0UtNyBDT05DSVNFLnBkZg=="
+        }
+      ]
+    },
+    "Bonus Practice Set": {
+      "VIDEO": [
+        {
+          "title": "Class 01 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlhMTIxNTE3MGEwZDkwMzAzMGJmZTU0L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class 02 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlhMTIxNmZhNGNiMDM3ODU5MjY0NmUwL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class 03 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlhMTIxODgzYjVhYjcwZDZlNTEwZTZjL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class 04 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlhMTIxYTBmMWM2NzVjZTQ5NDk5Y2FlL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class 05 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlhMTIxYmQzYjVhYjcwZDZlNTIwN2FjL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class 06 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlhMTIxZDZhNGNiMDM3ODU5MjgyMmVlL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class 07 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlhMTIxZWY3MjkwZTU4MGZjYWJlOWFhL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class 08 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlhMTIyMDU3MGEwZDkwMzAzMGY4MDg5L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class 09 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlhMTIyMmNhNGNiMDM3ODU5MjljMWEwL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Class 10 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlhMTIyNGZiMTlmY2NiZDQ2MzI4MTFlL2hscy9tYXN0ZXIubTN1OA=="
+        }
+      ],
+      "PDF": [
+        {
+          "title": "Class 01 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTEFTUy0xIENPTkNJU0UucGRm"
+        },
+        {
+          "title": "Class 01 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTEFTUy0xIFNMSURFLnBkZg=="
+        },
+        {
+          "title": "Class 02 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTEFTUy0yIENPTkNJU0UucGRm"
+        },
+        {
+          "title": "Class 02 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTEFTUy0yIFNMSURFLnBkZg=="
+        },
+        {
+          "title": "Class 03 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTEFTUy0zIFNMSURFLnBkZg=="
+        },
+        {
+          "title": "Class 03 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTEFTUy0zIENPTkNJU0UucGRm"
+        },
+        {
+          "title": "Class 04 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTEFTUy00IFNMSURFLnBkZg=="
+        },
+        {
+          "title": "Class 04 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTEFTUy00IENPTkNJU0UucGRm"
+        },
+        {
+          "title": "Class 05 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTEFTUy01IFNMSURFLnBkZg=="
+        },
+        {
+          "title": "Class 05 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTEFTUy01IENPTkNJU0UucGRm"
+        },
+        {
+          "title": "Class 06 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTEFTUy02IFNMSURFLnBkZg=="
+        },
+        {
+          "title": "Class 06 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTEFTUy02IENPTkNJU0UucGRm"
+        },
+        {
+          "title": "Class 07 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTEFTUy03IFNMSURFLnBkZg=="
+        },
+        {
+          "title": "Class 07 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTEFTUy03IENPTkNJU0UucGRm"
+        },
+        {
+          "title": "Class 08 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTEFTUy04IENPTkNJU0UucGRm"
+        },
+        {
+          "title": "Class 08 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTEFTUy04IFNMSURFLnBkZg=="
+        },
+        {
+          "title": "Class 09 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTEFTUy05IENPTkNJU0UucGRm"
+        },
+        {
+          "title": "Class 09 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTEFTUy05IFNMSURFLnBkZg=="
+        },
+        {
+          "title": "Class 10 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTEFTUy0xMCBDT05DSVNFLnBkZg=="
+        },
+        {
+          "title": "Class 10 | Aman sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9DTEFTUy0xMCBTTElERS5wZGY="
+        }
+      ]
+    },
+    "Pre Mock Tests": {
+      "VIDEO": [
+        {
+          "title": "Pre English Mock Test 01 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjllNzQ1NjcyMmNjNmY0ZDVmYTQ3NGExL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Pre English Mock Test 02 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjllNzRhZjFhNjk1NjMzMmViMmQ3NTZlL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Pre English Mock Test 03 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjllNzU0MWEyZTM2MTY2MjdhMzkwYmQ0L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Pre English Mock Test 04 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzdhNTkyMmNjNmY0ZDVmZTU3YjA2L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Pre English Mock Test 05 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzdhODgyMmNjNmY0ZDVmZTVkNjZhL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Pre English Mock Test 06 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzdhYmIyMmNjNmY0ZDVmZTYzMWM2L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Pre English Mock Test 07 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzdhZTUyMmNjNmY0ZDVmZTY4ZDM5L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Pre English Mock Test 08 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjllNzU1Mjc4NmNiODk2NDcyZjdhODMwL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Pre English Mock Test 09 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjllNzU2NGIyZTM2MTY2MjdhNGExMWY2L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Pre English Mock Test 10 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzdiNWYyMmNjNmY0ZDVmZTc5ZjU4L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Pre English Mock Test 11 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzdiN2QyMmNjNmY0ZDVmZTdmYTk3L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Pre English Mock Test 12 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzdiOWIyMmNjNmY0ZDVmZTg1NWNiL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Pre English Mock Test 13 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzdiYmIyMmNjNmY0ZDVmZThiMTE2L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Pre English Mock Test 14 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzdiZTAyMmNjNmY0ZDVmZTkwYzYzL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Pre English Mock Test 15 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzdjMjYyMmNjNmY0ZDVmZTk2N2M5L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Pre English Mock Test 16 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzdjNTEyMmNjNmY0ZDVmZTljMzA4L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Pre English Mock Test 17 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzdjNzEyMmNjNmY0ZDVmZWExZTQzL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Pre English Mock Test 18 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzdjOWIyMmNjNmY0ZDVmZWE3OThiL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Pre English Mock Test 19 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzdjZmMyMmNjNmY0ZDVmZWFkNGYwL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Pre English Mock Test 20 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzdkN2QyMmNjNmY0ZDVmZWIzMDJiL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Pre English Mock Test 21 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzdlMmEyMmNjNmY0ZDVmZWI4YmJmL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Pre English Mock Test 22 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzdlNjYyMmNjNmY0ZDVmZWJlNzA2L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Pre English Mock Test 23 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzdmM2EyMmNjNmY0ZDVmZWM0MmI2L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Pre English Mock Test 24 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzgwMWYyMmNjNmY0ZDVmZWM5ZTJjL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Pre English Mock Test 25 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzgwNTYyMmNjNmY0ZDVmZWNmOTZmL2hscy9tYXN0ZXIubTN1OA=="
+        }
+      ],
+      "PDF": [
+        {
+          "title": "Pre English Mock Test 01 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIFBSRSBFTkdMSVNIIE1PQ0sgLSAwMS5wZGY="
+        },
+        {
+          "title": "Pre English Mock Test 02 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy8xNzc2NzU3MDA0NTMxLVNTQy1DR0wtUFJFLUVOR0xJU0gtTU9DSy0tLTAyLnBkZg=="
+        },
+        {
+          "title": "Pre English Mock Test 03 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIFBSRSBFTkdMSVNIIE1PQ0sgLSAwMy5wZGY="
+        },
+        {
+          "title": "Pre English Mock Test 04 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIFBSRSBFTkdMSVNIIE1PQ0sgLSAwNC5wZGY="
+        },
+        {
+          "title": "Pre English Mock Test 05 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIFBSRSBFTkdMSVNIIE1PQ0sgLSAwNS5wZGY="
+        },
+        {
+          "title": "Pre English Mock Test 06 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIFBSRSBFTkdMSVNIIE1PQ0sgLSAwNi5wZGY="
+        },
+        {
+          "title": "Pre English Mock Test 07 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIFBSRSBFTkdMSVNIIE1PQ0sgLSAwNy5wZGY="
+        },
+        {
+          "title": "Pre English Mock Test 08 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIFBSRSBFTkdMSVNIIE1PQ0sgLSAwOC5wZGY="
+        },
+        {
+          "title": "Pre English Mock Test 09 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIFBSRSBFTkdMSVNIIE1PQ0sgLSAwOS5wZGY="
+        },
+        {
+          "title": "Pre English Mock Test 10 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIFBSRSBFTkdMSVNIIE1PQ0sgLSAxMC5wZGY="
+        },
+        {
+          "title": "Pre English Mock Test 11 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIFBSRSBFTkdMSVNIIE1PQ0sgLSAxMS5wZGY="
+        },
+        {
+          "title": "Pre English Mock Test 12 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIFBSRSBFTkdMSVNIIE1PQ0sgLSAxMi5wZGY="
+        },
+        {
+          "title": "Pre English Mock Test 13 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIFBSRSBFTkdMSVNIIE1PQ0sgLSAxMy5wZGY="
+        },
+        {
+          "title": "Pre English Mock Test 14 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIFBSRSBFTkdMSVNIIE1PQ0sgLSAxNC5wZGY="
+        },
+        {
+          "title": "Pre English Mock Test 15 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIFBSRSBFTkdMSVNIIE1PQ0sgLSAxNS5wZGY="
+        },
+        {
+          "title": "Pre English Mock Test 16 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIFBSRSBFTkdMSVNIIE1PQ0sgLSAxNi5wZGY="
+        },
+        {
+          "title": "Pre English Mock Test 17 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIFBSRSBFTkdMSVNIIE1PQ0sgLSAxNy5wZGY="
+        },
+        {
+          "title": "Pre English Mock Test 18 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIFBSRSBFTkdMSVNIIE1PQ0sgLSAxOC5wZGY="
+        },
+        {
+          "title": "Pre English Mock Test 19 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIFBSRSBFTkdMSVNIIE1PQ0sgLSAxOS5wZGY="
+        },
+        {
+          "title": "Pre English Mock Test 20 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIFBSRSBFTkdMSVNIIE1PQ0sgLSAyMC5wZGY="
+        },
+        {
+          "title": "Pre English Mock Test 21 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIFBSRSBFTkdMSVNIIE1PQ0sgLSAyMS5wZGY="
+        },
+        {
+          "title": "Pre English Mock Test 22 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIFBSRSBFTkdMSVNIIE1PQ0sgLSAyMi5wZGY="
+        },
+        {
+          "title": "Pre English Mock Test 23 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIFBSRSBFTkdMSVNIIE1PQ0sgLSAyMy5wZGY="
+        },
+        {
+          "title": "Pre English Mock Test 24 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIFBSRSBFTkdMSVNIIE1PQ0sgLSAyNC5wZGY="
+        },
+        {
+          "title": "Pre English Mock Test 25 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIFBSRSBFTkdMSVNIIE1PQ0sgLSAyNS5wZGY="
+        }
+      ]
+    },
+    "Mains Mock Tests": {
+      "VIDEO": [
+        {
+          "title": "Mains English Mock Test 1 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzg1NzAyMmNjNmY0ZDVmZWRkZmMzL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Mains English Mock Test 2 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzg1OGYyMmNjNmY0ZDVmZWUzYjE2L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Mains English Mock Test 3 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzg1YTgyMmNjNmY0ZDVmZWU5NjVjL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Mains English Mock Test 4 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzg1ZDEyMmNjNmY0ZDVmZWVmMWNlL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Mains English Mock Test 5 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzg2MmEyMmNjNmY0ZDVmZWY0ZDM3L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Mains English Mock Test 6 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzg2NGEyMmNjNmY0ZDVmZWZhODdlL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Mains English Mock Test 7 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzg2NzUyMmNjNmY0ZDVmZjAwM2QyL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Mains English Mock Test 8 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzg2YWUyMmNjNmY0ZDVmZjA1ZjIxL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Mains English Mock Test 9 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzg2ZTAyMmNjNmY0ZDVmZjBiYTg2L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Mains English Mock Test 10 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzg3MGYyMmNjNmY0ZDVmZjExNWU5L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Mains English Mock Test 11 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzg3MmYyMmNjNmY0ZDVmZjE3MTJjL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Mains English Mock Test 12 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzg3NWEyMmNjNmY0ZDVmZjFjYzcwL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Mains English Mock Test 13 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzg3OGEyMmNjNmY0ZDVmZjIyN2FmL2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Mains English Mock Test 14 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzg3YWMyMmNjNmY0ZDVmZjI4MzM0L2hscy9tYXN0ZXIubTN1OA=="
+        },
+        {
+          "title": "Mains English Mock Test 15 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlyZWNvcmRlZG1wNC5ocmFua2VyLmNvbS81NjEvNjlkMzg3ZDYyMmNjNmY0ZDVmZjJkZTkyL2hscy9tYXN0ZXIubTN1OA=="
+        }
+      ],
+      "PDF": [
+        {
+          "title": "Mains English Mock Test 1 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIE1BSU5TIEVOR0xJU0ggTU9DSyAtIDAxLnBkZg=="
+        },
+        {
+          "title": "Mains English Mock Test 2 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIE1BSU5TIEVOR0xJU0ggTU9DSyAtIDAyLnBkZg=="
+        },
+        {
+          "title": "Mains English Mock Test 3 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIE1BSU5TIEVOR0xJU0ggTU9DSyAtIDAzLnBkZg=="
+        },
+        {
+          "title": "Mains English Mock Test 4 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIE1BSU5TIEVOR0xJU0ggTU9DSyAtIDA0LnBkZg=="
+        },
+        {
+          "title": "Mains English Mock Test 5 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIE1BSU5TIEVOR0xJU0ggTU9DSyAtIDA1LnBkZg=="
+        },
+        {
+          "title": "Mains English Mock Test 6 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIE1BSU5TIEVOR0xJU0ggTU9DSyAtIDA2LnBkZg=="
+        },
+        {
+          "title": "Mains English Mock Test 7 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIE1BSU5TIEVOR0xJU0ggTU9DSyAtIDA3LnBkZg=="
+        },
+        {
+          "title": "Mains English Mock Test 8 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIE1BSU5TIEVOR0xJU0ggTU9DSyAtIDA4LnBkZg=="
+        },
+        {
+          "title": "Mains English Mock Test 9 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIE1BSU5TIEVOR0xJU0ggTU9DSyAtIDA5LnBkZg=="
+        },
+        {
+          "title": "Mains English Mock Test 10 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIE1BSU5TIEVOR0xJU0ggTU9DSyAtIDEwLnBkZg=="
+        },
+        {
+          "title": "Mains English Mock Test 11 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIE1BSU5TIEVOR0xJU0ggTU9DSyAtIDExLnBkZg=="
+        },
+        {
+          "title": "Mains English Mock Test 12 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIE1BSU5TIEVOR0xJU0ggTU9DSyAtIDEyLnBkZg=="
+        },
+        {
+          "title": "Mains English Mock Test 13 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIE1BSU5TIEVOR0xJU0ggTU9DSyAtIDEzLnBkZg=="
+        },
+        {
+          "title": "Mains English Mock Test 14 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIE1BSU5TIEVOR0xJU0ggTU9DSyAtIDE0LnBkZg=="
+        },
+        {
+          "title": "Mains English Mock Test 15 | By Aman Sir",
+          "link": "aHR0cHM6Ly9zZWxlY3Rpb253YXlzZXJ2ZXIuaHJhbmtlci5jb20vcGRmcy9maWxlcy9TU0MgQ0dMIE1BSU5TIEVOR0xJU0ggTU9DSyAtIDE1LnBkZg=="
+        }
+      ]
+    }
+  }
+};
+
+// ================================================================
+//  DATE-BASED SYSTEMATIC SORT (oldest class first, within each group)
+//  Extracts "Held On DD Mon YYYY" from titles and sorts chronologically.
+//  Items without a date keep their original relative order and are
+//  placed after the dated ones.
+// ================================================================
+function extractHeldOnDate(title) {
+  const m = title.match(/Held On (\d{1,2})\s+([A-Za-z]{3})[A-Za-z]*\s+(\d{4})/i);
+  if (!m) return null;
+  const months = { jan:0, feb:1, mar:2, apr:3, may:4, jun:5, jul:6, aug:7, sep:8, oct:9, nov:10, dec:11 };
+  const day = parseInt(m[1], 10);
+  const mon = months[m[2].toLowerCase()];
+  const year = parseInt(m[3], 10);
+  if (mon === undefined || isNaN(day) || isNaN(year)) return null;
+  return new Date(year, mon, day).getTime();
+}
+
+function sortByDate(items) {
+  const withDate = [];
+  const noDate = [];
+  items.forEach(item => {
+    const d = extractHeldOnDate(item.title);
+    if (d !== null) withDate.push({ item, d });
+    else noDate.push(item);
+  });
+  withDate.sort((a, b) => a.d - b.d);
+  return [...withDate.map(x => x.item), ...noDate];
+}
+
+// ================================================================
+//  BUILD FOLDER STRUCTURE (one folder per topic, systematic order)
+// ================================================================
+const folderData = RAW.topicOrder.map(topicName => {
+  const t = RAW.topics[topicName];
+  const videoItems = sortByDate((t.VIDEO || []).map(v => ({ ...v, type: 'VIDEO' })));
+  const pdfItems = sortByDate((t.PDF || []).map(p => ({ ...p, type: 'PDF' })));
+
+  const groups = [];
+  if (videoItems.length) groups.push({ name: '🎥 Classes', items: videoItems });
+  if (pdfItems.length) groups.push({ name: '📄 Notes / PDFs', items: pdfItems });
+
+  return {
+    icon: RAW.topicIcons[topicName] || '📁',
+    name: topicName,
+    groups
+  };
+});
+
+// Thumbnails as their own small folder (same systematic card design)
+if (RAW.thumbnails && RAW.thumbnails.length) {
+  folderData.push({
+    icon: '🖼️',
+    name: 'THUMBNAILS',
+    groups: [
+      { name: '', items: RAW.thumbnails.map(th => ({ ...th, type: 'IMAGE' })) }
+    ]
+  });
+}
+
+// ================================================================
+//  RENDER ENGINE
+// ================================================================
+const folderGrid = document.getElementById('folderGrid');
+const searchInput = document.getElementById('searchInput');
+const filterChips = document.querySelectorAll('.chip');
+
+let activeFilter = 'all';
+let searchQuery = '';
+
+function buildFolders(data) {
+  return data.map((folder, fi) => {
+    const groups = folder.groups.map(g => ({
+      name: g.name,
+      items: g.items.map(item => ({
+        ...item,
+        _lower: (item.title || '').toLowerCase(),
+        _groupLower: (g.name || '').toLowerCase()
+      }))
+    }));
+    const allItems = groups.flatMap(g => g.items);
+    return {
+      ...folder,
+      index: fi,
+      groups,
+      allItems,
+      itemCount: allItems.length,
+      open: false,
+      cardEl: null,
+      bodyEl: null,
+      bodyInnerEl: null
+    };
+  });
+}
+
+const folders = buildFolders(folderData);
+
+function escapeHTML(str) {
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function highlight(text, query) {
+  if (!query) return escapeHTML(text);
+  const idx = text.toLowerCase().indexOf(query);
+  if (idx === -1) return escapeHTML(text);
+  const before = escapeHTML(text.slice(0, idx));
+  const match = escapeHTML(text.slice(idx, idx + query.length));
+  const after = escapeHTML(text.slice(idx + query.length));
+  return before + '<mark>' + match + '</mark>' + after;
+}
+
+function resolveLink(link) {
+  if (!link) return '#';
+  let url = link;
+  // Purane data mein base64-encoded links bhi ho sakte hain.
+  if (!/^https?:\/\//i.test(url)) {
+    try { url = atob(url); } catch (e) { /* as-is rakho */ }
+  }
+  // Marshmallow wrapper player se seedha real (direct) video link nikaalo,
+  // Hii Hurr ki tarah - koi in-page popup nahi, seedha direct link khulta hai.
+  const wrapperPrefix = 'https://player.marshmallowapi.workers.dev?video=';
+  if (url.indexOf(wrapperPrefix) === 0) {
+    url = url.slice(wrapperPrefix.length);
+    url = url.replace(/&title=[^&]*$/, '');
+  }
+  return url;
+}
+
+function createFileItem(item, query) {
+  const div = document.createElement('div');
+  div.className = 'file-item';
+
+  const nameDiv = document.createElement('div');
+  nameDiv.className = 'file-name';
+  nameDiv.innerHTML = highlight(item.title, query);
+  div.appendChild(nameDiv);
+
+  const actions = document.createElement('div');
+  actions.className = 'file-actions';
+
+  if (item.type === 'VIDEO') {
+    const a = document.createElement('a');
+    a.className = 'btn-icon video';
+    a.href = resolveLink(item.link);
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.innerHTML = '<i class="fas fa-play"></i> Video';
+    actions.appendChild(a);
+  } else if (item.type === 'PDF') {
+    const a = document.createElement('a');
+    a.className = 'btn-icon pdf';
+    a.href = resolveLink(item.link);
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.innerHTML = '<i class="fas fa-file-pdf"></i> PDF';
+    actions.appendChild(a);
+  } else if (item.type === 'IMAGE') {
+    const a = document.createElement('a');
+    a.className = 'btn-icon image';
+    a.href = resolveLink(item.link);
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.innerHTML = '<i class="fas fa-image"></i> Image';
+    actions.appendChild(a);
+  }
+
+  div.appendChild(actions);
+  return div;
+}
+
+function renderFolder(folder, query) {
+  const card = document.createElement('div');
+  card.className = 'folder-card';
+  const pal = PALETTE[folder.index % PALETTE.length];
+  card.style.setProperty('--c1', pal[0]);
+  card.style.setProperty('--c2', pal[1]);
+  folder.cardEl = card;
+
+  const header = document.createElement('div');
+  header.className = 'folder-header';
+  header.innerHTML = `
+    <div class="folder-icon">${folder.icon}</div>
+    <div class="folder-title">${highlight(folder.name, query)}</div>
+    <span class="folder-meta">${folder.itemCount}</span>
+  `;
+  header.addEventListener('click', () => toggleFolder(folder));
+  card.appendChild(header);
+
+  const body = document.createElement('div');
+  body.className = 'folder-body';
+  folder.bodyEl = body;
+  const inner = document.createElement('div');
+  inner.className = 'folder-body-inner';
+  folder.bodyInnerEl = inner;
+  body.appendChild(inner);
+  card.appendChild(body);
+
+  return card;
+}
+
+function populateFolder(folder, query, groupsOverride) {
+  const groups = groupsOverride || folder.groups;
+  const inner = folder.bodyInnerEl;
+  inner.innerHTML = '';
+
+  groups.forEach(g => {
+    if (!g.items.length) return;
+    const block = document.createElement('div');
+
+    if (g.name) {
+      const label = document.createElement('div');
+      label.className = 'group-label';
+      label.innerHTML = highlight(g.name, query);
+      block.appendChild(label);
+    }
+
+    const list = document.createElement('div');
+    list.className = 'file-list';
+    g.items.forEach(item => {
+      list.appendChild(createFileItem(item, query));
+    });
+    block.appendChild(list);
+    inner.appendChild(block);
+  });
+}
+
+const PALETTE = [["#f59e0b","#ef4444"],["#22c55e","#0ea5e9"],["#3b82f6","#6d28d9"],["#d946ef","#ec4899"],["#14b8a6","#2563eb"],["#eab308","#84cc16"],["#f97316","#db2777"],["#06b6d4","#4f46e5"]];
+const sheetEl = document.getElementById('sheet');
+const sheetBody = document.getElementById('sheetBody');
+const sheetTitle = document.getElementById('sheetTitle');
+let sheetPushed = false;
+
+function toggleFolder(folder) { openSheet(folder); }
+
+function openSheet(folder) {
+  const q = searchQuery.trim().toLowerCase();
+  const nameMatch = folder.name.toLowerCase().includes(q);
+  let groups = folder.groups;
+  if (q && !nameMatch) {
+    groups = folder.groups
+      .map(g => ({ ...g, items: g.items.filter(i => i._lower.includes(q)) }))
+      .filter(g => g.items.length);
+  }
+  sheetTitle.textContent = folder.name;
+  const keep = folder.bodyInnerEl;
+  folder.bodyInnerEl = sheetBody;
+  populateFolder(folder, q, groups);
+  folder.bodyInnerEl = keep;
+  sheetEl.classList.add('open');
+  sheetBody.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  try { history.pushState({ sheet: 1 }, ''); sheetPushed = true; } catch (e) { sheetPushed = false; }
+}
+
+function closeSheet() {
+  sheetEl.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('sheetBack').addEventListener('click', () => {
+  if (sheetPushed) { history.back(); } else { closeSheet(); }
+});
+window.addEventListener('popstate', () => {
+  if (sheetEl.classList.contains('open')) { closeSheet(); }
+  sheetPushed = false;
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && sheetEl.classList.contains('open')) {
+    if (sheetPushed) { history.back(); } else { closeSheet(); }
+  }
+});
+
+function applySearchAndFilter() {
+  const query = searchQuery.trim().toLowerCase();
+  const filter = activeFilter;
+
+  let visibleCount = 0;
+
+  folders.forEach(folder => {
+    const nameMatch = folder.name.toLowerCase().includes(query);
+    const filteredGroups = folder.groups.map(g => {
+      const groupNameMatch = (g.name || '').toLowerCase().includes(query);
+      const matchedItems = g.items.filter(item => item._lower.includes(query));
+      if (groupNameMatch && matchedItems.length === 0) {
+        return { ...g, items: g.items };
+      }
+      return { ...g, items: matchedItems };
+    }).filter(g => g.items.length > 0);
+
+    let show = false;
+    if (filter === 'all') {
+      show = nameMatch || filteredGroups.length > 0;
+    } else {
+      const folderKey = folder.name.toUpperCase();
+      if (folderKey === filter) {
+        show = nameMatch || filteredGroups.length > 0;
+      } else {
+        show = false;
+      }
+    }
+
+    if (!show) {
+      folder.cardEl.style.display = 'none';
+      return;
+    }
+
+    folder.cardEl.style.display = 'block';
+    visibleCount++;
+
+    folder.cardEl.querySelector('.folder-title').innerHTML = highlight(folder.name, query);
+
+    const shownGroups = nameMatch ? folder.groups : filteredGroups;
+    const shownCount = shownGroups.reduce((sum, g) => sum + g.items.length, 0);
+    folder.cardEl.querySelector('.folder-meta').textContent = shownCount;
+
+    if (folder.open) {
+      populateFolder(folder, query, shownGroups);
+      folder.bodyEl.style.maxHeight = folder.bodyEl.scrollHeight + 200 + 'px';
+    }
+  });
+
+  const empty = document.querySelector('.empty-state');
+  if (visibleCount === 0) {
+    if (!empty) {
+      const el = document.createElement('div');
+      el.className = 'empty-state';
+      el.innerHTML = '<i class="fas fa-box-open"></i><h3>No results found</h3><p>Try a different search or filter.</p>';
+      folderGrid.appendChild(el);
+    }
+  } else {
+    if (empty) empty.remove();
+  }
+}
+
+// ================================================================
+//  EVENTS
+// ================================================================
+searchInput.addEventListener('input', () => {
+  searchQuery = searchInput.value;
+  applySearchAndFilter();
+});
+
+filterChips.forEach(chip => {
+  chip.addEventListener('click', () => {
+    filterChips.forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    activeFilter = chip.dataset.filter;
+    applySearchAndFilter();
+  });
+});
+
+document.getElementById('themeToggle').addEventListener('click', () => {
+  document.body.classList.toggle('light');
+  const icon = document.querySelector('#themeToggle i');
+  icon.classList.toggle('fa-moon');
+  icon.classList.toggle('fa-sun');
+});
+
+
+
+
+// Initial render
+function initRender() {
+  const frag = document.createDocumentFragment();
+  folders.forEach(f => {
+    const card = renderFolder(f, '');
+    frag.appendChild(card);
+  });
+  folderGrid.appendChild(frag);
+  applySearchAndFilter();
+}
+
+initRender();
+
+</script>
+</body>
+</html>
