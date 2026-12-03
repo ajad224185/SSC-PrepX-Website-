@@ -1,0 +1,41 @@
+SSC PrepX - Server-side Login Protection
+========================================
+
+Website repo mein ye changes deploy karne hain. Admin repo ko change nahi karna.
+
+Files:
+- index.html: Browser + Android dono ke liye Login -> Home gate
+- ssc-prepx-login.html: Login ke baad requested protected page par return
+- js/auth.js: Firebase login ke baad HttpOnly server session cookie establish/check karta hai
+- api/_auth.js, api/session.js: Firebase Admin se session cookie create, verify aur clear
+- middleware.js, middleware-auth.mjs: Vercel middleware Firebase session cookie signature verify karke static content ko CDN se serve hone se pehle protect karta hai
+- package.json: Vercel middleware aur Firebase Admin/JWT dependencies
+- api/_lib.js, api/send-notification.js, api/health.js: Firebase service-account env var compatibility
+- robots.txt: Search indexing ko discourage karta hai; access control nahi hai
+
+Important architecture:
+- course-html aur mock-tests files ko serverless function mein copy/bundle nahi kiya gaya. Vercel middleware static files serve hone se pehle cookie verify karta hai.
+- Mock-test manifest same-origin /mock-tests/manifest.json se load hota hai, GitHub raw URL se nahi.
+- Root middleware.js Vercel par automatically detect hota hai; protected folders ke liye static rewrites/routes add karne ki zaroorat nahi.
+
+Vercel Environment Variables:
+- FIREBASE_SERVICE_ACCOUNT ya FIREBASE_SERVICE_ACCOUNT_JSON mein Firebase service-account JSON hona chahiye.
+- Ye service account SSC PrepX ke Firebase project (sscprepx) ka hona chahiye.
+- Variable Production environment mein set ho. Preview deploy test karna ho to Preview mein bhi set karein.
+- Service-account JSON ko HTML/JS files ya GitHub public code mein kabhi na daalein.
+
+Deploy ke baad test:
+1. Incognito/private browser mein https://sscprepx20.vercel.app/ kholein: login page par jana chahiye.
+2. Login karein: website Home khulna chahiye.
+3. Logout karke direct /mock-tests/manifest.json kholein: login page par redirect hona chahiye (known scraper User-Agent ko warning page milega).
+4. Login karke wahi manifest kholein: JSON load hona chahiye.
+5. Login ke baad ek course HTML aur ek mock test kholein.
+6. Logout karein, phir course/mock-test ka direct URL kholein: login page par jana chahiye.
+
+Important:
+- api/package.json ko delete mat karein. Ismein existing Firebase Admin dependency hai.
+- Root package.json website root par rahe; api/package.json bhi apni jagah rahe.
+- GitHub Website repo mein files upload karein; Admin repo ko bilkul touch na karein.
+- Session cookie 5 din mein expire hota hai. Expire hone par dobara login karna padega.
+- Ye unauthenticated direct downloads ko rokta hai. Logged-in user ko browser mein jo content dikh raha hai, uski copy/screenshot ko 100% rokna technically possible nahi hota.
+- Live Vercel deployment is package se test nahi hua; GitHub upload aur Vercel deployment ke baad upar wale checks zaroor karein.
