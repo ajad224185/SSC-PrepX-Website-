@@ -1,5 +1,4 @@
 import { next } from "@vercel/functions";
-import { verifyFirebaseSessionCookie } from "./middleware-auth.mjs";
 
 const COOKIE = "__Host-sscprepx_session";
 const BOT_UA = /bot|crawler|spider|scraper|archive|wget|curl|python-requests|python-urllib|httpx|scrapy|go-http-client|node-fetch|axios|libwww|java\/|gptbot|ccbot|claudebot|bytespider|facebookexternalhit|ahrefsbot|semrushbot|mj12bot|dotbot|petalbot|bingbot|googlebot|yandexbot|baiduspider/i;
@@ -52,17 +51,29 @@ export default async function middleware(request) {
   }
 
   const cookie = getCookie(request, COOKIE);
-  if (cookie && await verifyFirebaseSessionCookie(cookie)) return next();
+
+  if (cookie) {
+    try {
+      const { verifyFirebaseSessionCookie } = await import("./middleware-auth.mjs");
+      if (await verifyFirebaseSessionCookie(cookie)) return next();
+    } catch (error) {
+      console.error("SSC PrepX session verification failed:", error);
+    }
+  }
 
   const login = new URL("/ssc-prepx-login.html", url.origin);
   login.searchParams.set("returnTo", path + url.search);
+
   const headers = new Headers({
     "location": login.toString(),
     "cache-control": "no-store, no-cache, must-revalidate",
     "vary": "cookie, user-agent"
   });
+
   if (cookie) headers.set("set-cookie", clearSessionCookie());
+
   return new Response(null, { status: 302, headers });
 }
 
 export const config = { matcher: ["/:path*"] };
+
